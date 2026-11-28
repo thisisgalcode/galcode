@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4ECE1">
+<title>Upcoming events · galcode</title>
+<meta name="description" content="Girls-only events in Chennai by galcode. Pick your ticket and come make new friends.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="galcode">
+<meta property="og:title" content="Pick your ticket · galcode">
+<meta property="og:description" content="Girls-only events in Chennai. Come alone, leave with friends.">
+<meta property="og:url" content="https://www.galcode.in/events">
+<meta property="og:image" content="https://www.galcode.in/og.png?v=2">
+<meta property="og:image:width" content="720">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.galcode.in/og.png?v=2">
+<link rel="icon" type="image/png" href="/favicon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#F4ECE1;--card:#FFFCF7;--ink:#3A0A1C;--ink-2:#6A5348;--muted:#9C8574;--line:#E9DCCB;--pink:#E8175D;--pink-d:#C40F4C;--gold:#B8892B;--blush:#FCE8EF;
+    --serif:'Instrument Serif',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  a{color:inherit}
+
+  .top{display:flex;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 20px 0}
+  .logo{font-family:var(--serif);font-size:30px;line-height:1;text-decoration:none;color:var(--ink);letter-spacing:-.01em}
+  .logo em{color:var(--pink)}
+
+  .wrap{max-width:520px;margin:auto;padding:0 20px}
+  .label{display:flex;align-items:center;justify-content:center;gap:12px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .label::before,.label::after{content:"";flex:0 0 28px;height:1px;background:rgba(58,10,28,.16)}
+  .hero{text-align:center;padding:40px 0 26px}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,13vw,60px);line-height:1;letter-spacing:-.02em;color:var(--pink);margin-top:16px}
+  .hero h1 em{color:var(--ink)}
+  .hero p{max-width:330px;margin:14px auto 0;font-size:15px;line-height:1.6;color:var(--ink-2)}
+
+  /* Tickets */
+  .tickets{display:flex;flex-direction:column;gap:16px}
+  .tk-w{display:block;text-decoration:none;color:inherit;filter:drop-shadow(0 10px 18px rgba(58,10,28,.08));opacity:0;transform:translateY(14px);animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards;cursor:pointer;width:100%;text-align:left}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .tk{--stub:88px;display:flex;min-height:118px;border-radius:16px;background:var(--card);transition:transform .15s;
+    -webkit-mask:radial-gradient(circle 11px at calc(100% - var(--stub)) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - var(--stub)) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+            mask:radial-gradient(circle 11px at calc(100% - var(--stub)) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - var(--stub)) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+  .tk-w:active .tk{transform:scale(.985)}
+  .tk-main{flex:1;min-width:0;padding:18px 16px 16px 20px;display:flex;flex-direction:column;justify-content:center}
+  .tk-lb{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--gold)}
+  .tk h3{font-family:var(--serif);font-weight:400;font-size:clamp(23px,6.6vw,27px);line-height:1.05;letter-spacing:-.01em;margin:7px 0 7px;color:var(--ink);text-wrap:balance}
+  .tk h3 em{color:var(--pink)}
+  .tk-meta{display:block;font-size:13px;line-height:1.45;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tk-stub{flex:none;width:var(--stub);border-left:2px dashed #D9C29A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:transform .35s cubic-bezier(.3,.7,.3,1)}
+  .tk-d{font-family:var(--serif);font-size:42px;line-height:.9;color:var(--pink)}
+  .tk-m{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--ink)}
+  .tk-wd{font-size:11px;color:var(--muted)}
+  .tk-soon{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--pink)}
+
+  .t1 .tk{background:#FFFCF7}
+  .t2 .tk{background:var(--blush)}
+  .t2 .tk-lb{color:var(--pink-d)}
+  .t2 .tk-meta,.t2 .tk-wd{color:#A07E86}
+  .t2 .tk-stub{border-left-color:#EBA9BF}
+  .t3 .tk{background:var(--ink)}
+  .t3 .tk-lb{color:#E3C27A}
+  .t3 h3{color:#FFF6EE}
+  .t3 h3 em,.t3 .tk-d,.t3 .tk-soon{color:#F7A9C4}
+  .t3 .tk-meta,.t3 .tk-wd{color:#C9AEB7}
+  .t3 .tk-m{color:#FFF6EE}
+  .t3 .tk-stub{border-left-color:rgba(255,246,238,.28)}
+
+  .tk-w.tear .tk-stub{transform:translateX(10px) rotate(5deg)}
+  .sk .tk{background:#EADFD0;animation:pulse 1.2s ease-in-out infinite alternate}
+  @keyframes pulse{to{background:#E3D5C3}}
+  .empty{text-align:center;padding:26px 20px;border:1px dashed rgba(58,10,28,.2);border-radius:16px;color:var(--ink-2);font-size:15px;line-height:1.6}
+  .empty b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;color:var(--ink);margin-bottom:4px}
+
+  /* Sections below */
+  .sec{text-align:center;padding:56px 0 0}
+  .sec h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,10vw,46px);line-height:1.02;letter-spacing:-.02em;color:var(--pink);margin-top:14px;text-wrap:balance}
+  .sec h2 em{color:var(--ink)}
+  .sec .body{max-width:420px;margin:14px auto 0;font-size:15.5px;line-height:1.7;color:var(--ink-2)}
+  .more{display:inline-block;margin-top:14px;font-size:14px;color:var(--pink);text-decoration:underline;text-underline-offset:4px}
+  .qna{margin:22px auto 0;text-align:left;display:flex;flex-direction:column;gap:10px}
+  .qna details{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .qna summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;font-size:15.5px;font-weight:500;line-height:1.35}
+  .qna summary::-webkit-details-marker{display:none}
+  .qna summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--pink);border-bottom:2px solid var(--pink);transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s}
+  .qna details[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+  .qna .ans{padding:0 18px 16px;font-size:14.5px;line-height:1.6;color:var(--ink-2);white-space:pre-line}
+
+  .circle{margin-top:56px;background:var(--ink);color:#fff;border-radius:26px;padding:34px 22px 26px;text-align:center;box-shadow:0 18px 40px rgba(58,10,28,.18)}
+  .circle-lb{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#F4D58D;font-weight:600}
+  .circle h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,10.5vw,50px);line-height:1;margin-top:10px}
+  .circle h2 em{color:#F7C6D6}
+  .circle p{margin:12px auto 22px;max-width:330px;font-size:14.5px;line-height:1.6;color:#E9D6DC}
+  .wa-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:360px;min-height:56px;padding:0 22px;border-radius:99px;background:#25D366;color:#073B1E;font-weight:600;font-size:clamp(14px,4vw,16px);white-space:nowrap;text-decoration:none;box-shadow:0 8px 22px rgba(37,211,102,.25)}
+  .wa-btn svg{width:24px;height:24px;fill:currentColor;flex:none}
+  .wa-btn:active{transform:scale(.97)}
+  .wa-btn.off{background:rgba(255,255,255,.12);color:#C9B3BB;box-shadow:none;pointer-events:none}
+  .circle small{display:block;margin-top:14px;font-size:12.5px;color:#C9AEB7}
+
+  .foot{text-align:center;padding:40px 20px calc(30px + env(safe-area-inset-bottom));font-size:13px;color:var(--muted)}
+  .foot nav{display:flex;justify-content:center;gap:6px;margin-bottom:8px}
+  .foot nav a{color:var(--ink-2);text-decoration:none;padding:6px}
+  .foot nav i{font-style:normal;align-self:center}
+
+  /* Waitlist sheet */
+  .ov{position:fixed;inset:0;z-index:20;background:rgba(58,10,28,.45);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+  .ov.show{opacity:1;pointer-events:auto}
+  .sheet{position:relative;width:100%;max-width:520px;background:var(--card);border-radius:24px 24px 0 0;padding:28px 22px calc(24px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .ov.show .sheet{transform:none}
+  .sheet h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;padding-right:30px}
+  .sheet h3 em{color:var(--pink)}
+  .sheet p{font-size:14.5px;line-height:1.6;color:var(--ink-2);margin-top:8px}
+  .x{position:absolute;top:14px;right:12px;width:40px;height:40px;border-radius:50%;font-size:24px;line-height:1;color:var(--ink-2)}
+  .fld{display:block;margin-top:14px}
+  .fld span{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+  .fld input{width:100%;height:50px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;font-size:16px;background:#fff;color:var(--ink);outline:none}
+  .fld input:focus{border-color:var(--pink)}
+  .ph{display:flex;align-items:center;border:1px solid var(--line);border-radius:14px;background:#fff;padding-left:14px}
+  .ph:focus-within{border-color:var(--pink)}
+  .ph b{font-weight:500;color:var(--ink-2)}
+  .ph input{border:0;height:48px}
+  .err{min-height:20px;margin-top:8px;font-size:13px;color:var(--pink-d)}
+  .go{width:100%;min-height:54px;margin-top:6px;border-radius:99px;background:var(--ink);color:#fff;font-weight:500;font-size:16px}
+  .go:active{transform:scale(.98)}
+
+  @media (prefers-reduced-motion: reduce){.tk-w{animation:none;opacity:1;transform:none}.tk-stub,.sheet{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top"><a class="logo" href="/" aria-label="galcode home">gal<em>code</em></a></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="label">Upcoming</p>
+    <h1>Pick your <em>ticket</em></h1>
+    <p>Girls-only evenings across Chennai. Tap a ticket to see the details.</p>
+  </section>
+
+  <div class="tickets" id="tickets" aria-live="polite">
+    <div class="tk-w sk t1" aria-hidden="true"><div class="tk"></div></div>
+    <div class="tk-w sk t1" aria-hidden="true" style="animation-delay:.08s"><div class="tk"></div></div>
+  </div>
+
+  <section class="sec">
+    <p class="label">New to galcode?</p>
+    <h2 id="aHead">A room full of women <em>rooting for you.</em></h2>
+    <p class="body" id="aBody"></p>
+    <a class="more" href="/our-story">Read our story</a>
+  </section>
+
+  <section class="sec" id="qnaSec">
+    <p class="label" id="qLabel">Questions</p>
+    <h2 id="qHead">Good to <em>know</em></h2>
+    <div class="qna" id="qList"></div>
+  </section>
+
+  <section class="circle">
+    <p class="circle-lb" id="cLabel">Never miss an evening</p>
+    <h2 id="cHead">Join the <em>circle</em></h2>
+    <p id="cDesc">Be the first to hear about new events on WhatsApp, before they sell out.</p>
+    <a class="wa-btn off" id="cLink" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3.6 28.5l5.9-1.5c2 1.1 4.2 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2 0-4-.5-5.7-1.6l-.4-.2-3.5.9.9-3.4-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.2 10 10 5.3 16 5.3S26.8 10 26.8 15.8 22 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+      <span>WhatsApp community opening soon</span>
+    </a>
+    <small id="cFine">Free to join. Event drops, early access and the girlies.</small>
+  </section>
+</main>
+
+<footer class="foot">
+  <nav><a href="/">Home</a><i>·</i><a href="/our-story">Our story</a><i>·</i><a id="igLink" href="https://instagram.com/thisisgalcode" target="_blank" rel="noopener">Instagram</a></nav>
+  <p>© <span id="yr">2026</span> galcode · Chennai</p>
+</footer>
+
+<div class="ov" id="wlOv" role="dialog" aria-modal="true" aria-labelledby="wlTitle">
+  <div class="sheet">
+    <button class="x" id="wlX" type="button" aria-label="Close">×</button>
+    <h3 id="wlTitle">Join the waitlist</h3>
+    <p id="wlLead">Leave your details and we'll message you the moment booking opens.</p>
+    <div id="wlForm">
+      <label class="fld"><span>Your name</span><input id="wlName" autocomplete="name" placeholder="Priya Raman"></label>
+      <label class="fld"><span>WhatsApp number</span><div class="ph"><b>+91</b><input id="wlPhone" inputmode="numeric" autocomplete="tel-national" placeholder="9876543210"></div></label>
+      <p class="err" id="wlErr"></p>
+      <button class="go" id="wlGo" type="button">Join waitlist</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://hbhhtmxabsjxwiirancm.supabase.co";
+const SUPABASE_KEY = "sb_publishable_3pvwaKstZSHy0fN8P6nR6A_7bP6mEY8";
+const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+const $ = id => document.getElementById(id);
+
+/* Anonymous analytics, same visitor id as the home page */
+const VISITOR = (() => {
+  const mk = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
+  try { let v = localStorage.getItem("gc_visitor"); if (!v){ v = mk(); localStorage.setItem("gc_visitor", v); } return v; } catch { return mk(); }
+})();
+const IS_ADMIN_BROWSER = (() => { try { return Object.keys(localStorage).some(k => { if (!(k.startsWith("sb-") && k.endsWith("-auth-token"))) return false; try { const u = (JSON.parse(localStorage.getItem(k)) || {}).user || {}; return !(u.app_metadata?.provider === "google" || (u.user_metadata || {}).gc === "visitor"); } catch { return true; } }); } catch { return false; } })();
+function track(kind, eventId){
+  if (!db || IS_ADMIN_BROWSER) return;
+  db.rpc("log_event", { p_visitor: VISITOR, p_kind: kind, p_event: eventId || null }).then(() => {}, () => {});
+}
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const titleHTML = (t, em) => esc(t) + (em ? " <em>" + esc(em) + "</em>" : "");
+const safeUrl = u => /^https:\/\/[^\s]+$/i.test(String(u || "").trim()) ? String(u).trim() : "";
+
+let CONTENT = {
+  about_heading:"A room full of women", about_heading_em:"rooting for you.",
+  about_body:"galcode started with a simple idea: women grow faster when they have each other. We host small, thoughtful events across Chennai, from founder meetups to slow Sunday evenings, where you can walk in alone and leave with friends.",
+  instagram:"thisisgalcode",
+  qna_label:"Questions", qna_title:"Good to", qna_title_em:"know",
+  qna1_q:"Can I come alone?", qna1_a:"Yes. Most girls do. Our events are small and warm, so you'll find people to talk to within minutes.",
+  qna2_q:"Is it safe?", qna2_a:"Every galcode event is girls only and hosted by us, so you can show up comfortably.",
+  qna3_q:"How do I book and pay?", qna3_a:"Open an event, tap Confirm my spot and fill a short form.",
+  qna4_q:"Can I bring a friend?", qna4_a:"Of course. Book a spot for each of you, and she's welcome.",
+  circle_label:"Never miss an evening", circle_title:"Join the", circle_title_em:"circle", circle_desc:"Be the first to hear about new events on WhatsApp, before they sell out.", circle_link:"", circle_note:"Free to join. Event drops, early access and the girlies."
+};
+let EVENTS = [];
+
+function renderContent(){
+  const c = CONTENT;
+  $("aHead").innerHTML = titleHTML(c.about_heading, c.about_heading_em);
+  $("aBody").textContent = c.about_body || "";
+  $("qLabel").textContent = c.qna_label || "Questions";
+  $("qHead").innerHTML = titleHTML(c.qna_title, c.qna_title_em);
+  const qs = [1, 2, 3, 4, 5].map(n => [c["qna" + n + "_q"], c["qna" + n + "_a"]]).filter(x => (x[0] || "").trim());
+  $("qList").innerHTML = qs.map(x => "<details><summary>" + esc(x[0]) + '</summary><div class="ans">' + esc(x[1] || "") + "</div></details>").join("");
+  $("qnaSec").hidden = !qs.length;
+  $("cLabel").textContent = c.circle_label || "";
+  $("cHead").innerHTML = titleHTML(c.circle_title, c.circle_title_em);
+  $("cDesc").textContent = c.circle_desc || "";
+  $("cFine").textContent = c.circle_note || "";
+  const wl = safeUrl(c.circle_link);
+  $("cLink").classList.toggle("off", !wl);
+  if (wl) $("cLink").href = wl; else $("cLink").removeAttribute("href");
+  $("cLink").querySelector("span").textContent = wl ? "Join our WhatsApp community" : "WhatsApp community opening soon";
+  $("igLink").href = "https://instagram.com/" + encodeURIComponent((c.instagram || "thisisgalcode").replace(/^@/, ""));
+}
+
+function ticketHTML(e, i){
+  const live = e.status === "live";
+  const tone = "t" + (i % 3 + 1);
+  const d = e.event_date ? new Date(e.event_date + "T00:00:00") : null;
+  const stub = d
+    ? '<span class="tk-d">' + d.getDate() + '</span><span class="tk-m">' + d.toLocaleDateString("en-IN", {month:"short"}) + '</span><span class="tk-wd">' + d.toLocaleDateString("en-IN", {weekday:"short"}) + "</span>"
+    : '<span class="tk-soon">Soon</span>';
+  const meta = (live ? [e.time_label, e.venue] : ["Tap to join the waitlist"]).filter(Boolean).map(m => '<span class="tk-meta">' + esc(m) + "</span>").join("");
+  const inner = '<div class="tk"><div class="tk-main"><span class="tk-lb">' + (live ? "Admit one" : "Coming soon") + "</span><h3>" + titleHTML(e.title, e.title_em) + '</h3>' + meta + '</div><div class="tk-stub">' + stub + "</div></div>";
+  const delay = ' style="animation-delay:' + (i * 0.08).toFixed(2) + 's"';
+  return live
+    ? '<a class="tk-w ' + tone + '" href="/events/' + encodeURIComponent(e.slug) + '" data-id="' + esc(e.id) + '"' + delay + ">" + inner + "</a>"
+    : '<button class="tk-w ' + tone + '" type="button" data-wl="' + esc(e.id) + '"' + delay + ">" + inner + "</button>";
+}
+
+function renderTickets(){
+  const list = EVENTS.filter(e => e.status === "live" || e.status === "soon");
+  $("tickets").innerHTML = list.length
+    ? list.map(ticketHTML).join("")
+    : '<div class="empty"><b>New dates soon</b>Join the WhatsApp community below to hear the moment they drop.</div>';
+}
+
+/* Tap a ticket: the stub tears a little, then the event page opens */
+document.addEventListener("click", e => {
+  const a = e.target.closest("a.tk-w");
+  if (a){
+    track("ticket_click", a.dataset.id);
+    if (e.metaKey || e.ctrlKey || e.shiftKey || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    e.preventDefault();
+    a.classList.add("tear");
+    setTimeout(() => { location.href = a.getAttribute("href"); }, 320);
+    return;
+  }
+  const w = e.target.closest("[data-wl]");
+  if (w){ const ev = EVENTS.find(x => String(x.id) === w.dataset.wl); if (ev) openWaitlist(ev); }
+});
+addEventListener("pageshow", () => document.querySelectorAll(".tk-w.tear").forEach(t => t.classList.remove("tear")));
+
+/* Waitlist for "coming soon" events */
+let wlEvent = null;
+function openWaitlist(ev){
+  wlEvent = ev;
+  $("wlTitle").innerHTML = "Join the waitlist for " + titleHTML(ev.title, ev.title_em);
+  $("wlLead").textContent = "Leave your details and we'll message you the moment booking opens.";
+  $("wlForm").hidden = false; $("wlName").value = ""; $("wlPhone").value = ""; $("wlErr").textContent = ""; $("wlGo").textContent = "Join waitlist";
+  $("wlOv").classList.add("show");
+  track("waitlist_open", ev.id);
+}
+const closeWl = () => $("wlOv").classList.remove("show");
+$("wlX").onclick = closeWl;
+$("wlOv").onclick = e => { if (e.target === $("wlOv")) closeWl(); };
+addEventListener("keydown", e => { if (e.key === "Escape") closeWl(); });
+["wlName","wlPhone"].forEach(i => $(i).oninput = () => $("wlErr").textContent = "");
+$("wlGo").onclick = async () => {
+  const name = $("wlName").value.trim(), ph = $("wlPhone").value.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
+  if (name.length < 2) return $("wlErr").textContent = "Enter your full name.";
+  if (!/^[6-9]\d{9}$/.test(ph)) return $("wlErr").textContent = "Enter a valid 10-digit mobile number.";
+  $("wlGo").textContent = "Joining…";
+  const { error } = db ? await db.rpc("join_waitlist", {p_event: String(wlEvent.id), p_name: name, p_phone: "+91" + ph}) : {error: true};
+  if (error){ $("wlGo").textContent = "Join waitlist"; return $("wlErr").textContent = "Couldn't join just now. Try again."; }
+  track("waitlist_join", wlEvent.id);
+  $("wlTitle").textContent = "You're on the list";
+  $("wlLead").textContent = "Thanks, " + name.split(" ")[0] + ". We'll message you on WhatsApp as soon as booking opens.";
+  $("wlForm").hidden = true;
+};
+
+/* Start */
+$("yr").textContent = new Date().getFullYear();
+renderContent();
+(async function load(){
+  if (!db){ renderTickets(); return; }
+  try {
+    const [c, e] = await Promise.all([
+      db.from("site_content").select("key,value"),
+      db.from("events").select("*").in("status", ["live","soon"]).order("sort").order("event_date")
+    ]);
+    if (!c.error && c.data) c.data.forEach(r => CONTENT[r.key] = r.value);
+    if (!e.error && e.data) EVENTS = e.data;
+  } catch (err) { console.warn("galcode: couldn't load events", err); }
+  renderContent(); renderTickets();
+  track("events_page_view");
+})();
+
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+</script>
+</body>
+</html>

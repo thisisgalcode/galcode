@@ -1,5 +1,8 @@
 {
   "cleanUrls": true,
+  "rewrites": [
+    { "source": "/events/:slug", "destination": "/" }
+  ],
   "crons": [
     { "path": "/api/reminders", "schedule": "30 12 * * *" }
   ]
