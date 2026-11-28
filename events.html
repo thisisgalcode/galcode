@@ -29,29 +29,40 @@
   button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   a{color:inherit}
 
-  .top{display:flex;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 20px 0}
+  .top{display:flex;justify-content:flex-start;max-width:520px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 20px 0}
   .logo{font-family:var(--serif);font-size:30px;line-height:1;text-decoration:none;color:var(--ink);letter-spacing:-.01em}
   .logo em{color:var(--pink)}
 
   .wrap{max-width:520px;margin:auto;padding:0 20px}
   .label{display:flex;align-items:center;justify-content:center;gap:12px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600}
   .label::before,.label::after{content:"";flex:0 0 28px;height:1px;background:rgba(58,10,28,.16)}
-  .hero{text-align:center;padding:40px 0 26px}
-  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,13vw,60px);line-height:1;letter-spacing:-.02em;color:var(--pink);margin-top:16px}
-  .hero h1 em{color:var(--ink)}
-  .hero p{max-width:330px;margin:14px auto 0;font-size:15px;line-height:1.6;color:var(--ink-2)}
+  .hero{padding:40px 0 30px}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(48px,14vw,64px);line-height:.95;letter-spacing:-.02em;color:var(--pink)}
+  .hero h1 em{display:block;color:var(--ink)}
+  .hero p{max-width:320px;margin-top:16px;font-size:15px;line-height:1.6;color:var(--ink-2)}
+  .list-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;margin-bottom:16px;border-bottom:1px solid rgba(58,10,28,.14)}
+  .list-head b{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--ink)}
+  .list-head span{font-size:12.5px;color:var(--muted)}
 
   /* Tickets */
   .tickets{display:flex;flex-direction:column;gap:16px}
   .tk-w{display:block;text-decoration:none;color:inherit;filter:drop-shadow(0 10px 18px rgba(58,10,28,.08));opacity:0;transform:translateY(14px);animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards;cursor:pointer;width:100%;text-align:left}
   @keyframes rise{to{opacity:1;transform:none}}
-  .tk{--stub:88px;display:flex;min-height:118px;border-radius:16px;background:var(--card);transition:transform .15s;
+  .tk{--stub:88px;display:flex;min-height:150px;border-radius:16px;background:var(--card);transition:transform .15s;
     -webkit-mask:radial-gradient(circle 11px at calc(100% - var(--stub)) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - var(--stub)) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
             mask:radial-gradient(circle 11px at calc(100% - var(--stub)) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - var(--stub)) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
   .tk-w:active .tk{transform:scale(.985)}
   .tk-main{flex:1;min-width:0;padding:18px 16px 16px 20px;display:flex;flex-direction:column;justify-content:center}
-  .tk-lb{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--gold)}
-  .tk h3{font-family:var(--serif);font-weight:400;font-size:clamp(23px,6.6vw,27px);line-height:1.05;letter-spacing:-.01em;margin:7px 0 7px;color:var(--ink);text-wrap:balance}
+  .tk-lb{display:flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--pink)}
+  .tk-bar{flex:none;width:44px;height:3px;border-radius:3px;background:rgba(232,23,93,.16);overflow:hidden}
+  .tk-bar i{display:block;height:100%;background:var(--pink);border-radius:3px}
+  .tk-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 14px;border-radius:99px;background:var(--ink);color:#FFF6EE;font-size:12.5px;font-weight:500;white-space:nowrap}
+  .t2 .tk-btn{background:var(--pink)}
+  .t3 .tk-btn{background:#F7A9C4;color:var(--ink)}
+  .t3 .tk-lb{color:#F7A9C4}
+  .t3 .tk-bar{background:rgba(247,169,196,.22)}
+  .t3 .tk-bar i{background:#F7A9C4}
+  .tk h3{font-family:var(--serif);font-weight:400;font-size:clamp(23px,6.6vw,27px);line-height:1.05;letter-spacing:-.01em;margin:4px 0 6px;color:var(--ink);text-wrap:balance}
   .tk h3 em{color:var(--pink)}
   .tk-meta{display:block;font-size:13px;line-height:1.45;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .tk-stub{flex:none;width:var(--stub);border-left:2px dashed #D9C29A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:transform .35s cubic-bezier(.3,.7,.3,1)}
@@ -62,11 +73,9 @@
 
   .t1 .tk{background:#FFFCF7}
   .t2 .tk{background:var(--blush)}
-  .t2 .tk-lb{color:var(--pink-d)}
   .t2 .tk-meta,.t2 .tk-wd{color:#A07E86}
   .t2 .tk-stub{border-left-color:#EBA9BF}
   .t3 .tk{background:var(--ink)}
-  .t3 .tk-lb{color:#E3C27A}
   .t3 h3{color:#FFF6EE}
   .t3 h3 em,.t3 .tk-d,.t3 .tk-soon{color:#F7A9C4}
   .t3 .tk-meta,.t3 .tk-wd{color:#C9AEB7}
@@ -139,10 +148,11 @@
 
 <main class="wrap">
   <section class="hero">
-    <p class="label">Upcoming</p>
-    <h1>Pick your <em>ticket</em></h1>
-    <p>Girls-only evenings across Chennai. Tap a ticket to see the details.</p>
+    <h1>Upcoming <em>events in Chennai</em></h1>
+    <p>Girls-only plans you can actually join. Come solo, leave with a group chat.</p>
   </section>
+
+  <div class="list-head" id="listHead"><b>Now booking</b><span id="listCount"></span></div>
 
   <div class="tickets" id="tickets" aria-live="polite">
     <div class="tk-w sk t1" aria-hidden="true"><div class="tk"></div></div>
@@ -255,16 +265,30 @@ function ticketHTML(e, i){
   const stub = d
     ? '<span class="tk-d">' + d.getDate() + '</span><span class="tk-m">' + d.toLocaleDateString("en-IN", {month:"short"}) + '</span><span class="tk-wd">' + d.toLocaleDateString("en-IN", {weekday:"short"}) + "</span>"
     : '<span class="tk-soon">Soon</span>';
-  const meta = (live ? [e.time_label, e.venue] : ["Tap to join the waitlist"]).filter(Boolean).map(m => '<span class="tk-meta">' + esc(m) + "</span>").join("");
-  const inner = '<div class="tk"><div class="tk-main"><span class="tk-lb">' + (live ? "Admit one" : "Coming soon") + "</span><h3>" + titleHTML(e.title, e.title_em) + '</h3>' + meta + '</div><div class="tk-stub">' + stub + "</div></div>";
+  const meta = (live ? [e.time_label, e.venue] : ["Booking opens soon"]).filter(Boolean).map(m => '<span class="tk-meta">' + esc(m) + "</span>").join("");
+  const inner = '<div class="tk"><div class="tk-main">' + (live ? spotsHTML(e) : '<span class="tk-lb">Coming soon</span>') + "<h3>" + titleHTML(e.title, e.title_em) + "</h3>" + meta +
+    '<span class="tk-btn">' + (live ? "View event details" : "Join the waitlist") + ' <span aria-hidden="true">→</span></span></div><div class="tk-stub">' + stub + "</div></div>";
   const delay = ' style="animation-delay:' + (i * 0.08).toFixed(2) + 's"';
   return live
     ? '<a class="tk-w ' + tone + '" href="/events/' + encodeURIComponent(e.slug) + '" data-id="' + esc(e.id) + '"' + delay + ">" + inner + "</a>"
     : '<button class="tk-w ' + tone + '" type="button" data-wl="' + esc(e.id) + '"' + delay + ">" + inner + "</button>";
 }
 
+/* "12/15 booked" from the spots you set in admin */
+const num = v => (v === null || v === undefined || v === "" || isNaN(+v)) ? null : Math.max(0, Math.round(+v));
+function spotsHTML(e){
+  const total = num(e.spots_total), booked = Math.min(num(e.spots_booked) || 0, total || 0);
+  if (!total) return "";
+  if (booked >= total) return '<span class="tk-lb">Sold out · ' + total + "/" + total + "</span>";
+  if (!booked) return '<span class="tk-lb">' + total + " spots</span>";
+  return '<span class="tk-lb">' + booked + "/" + total + ' booked<span class="tk-bar"><i style="width:' + Math.round(booked / total * 100) + '%"></i></span></span>';
+}
+
 function renderTickets(){
   const list = EVENTS.filter(e => e.status === "live" || e.status === "soon");
+  const nLive = list.filter(e => e.status === "live").length;
+  $("listHead").querySelector("b").textContent = nLive ? "Now booking" : "Coming up";
+  $("listCount").textContent = list.length ? list.length + (list.length === 1 ? " event" : " events") : "";
   $("tickets").innerHTML = list.length
     ? list.map(ticketHTML).join("")
     : '<div class="empty"><b>New dates soon</b>Join the WhatsApp community below to hear the moment they drop.</div>';

@@ -786,7 +786,7 @@ function openEvent(id){
   $("evSheet").classList.add("show"); $("evSheet").scrollTop = 0;
 }
 function f(label, key, ph, type){
-  return '<div class="fld"><label>' + label + '</label><input data-k="' + key + '" type="' + (type || "text") + '" value="' + esc(draft[key] || "") + '" placeholder="' + esc(ph || "") + '"></div>';
+  return '<div class="fld"><label>' + label + '</label><input data-k="' + key + '" type="' + (type || "text") + '"' + (type === "number" ? ' inputmode="numeric" min="0"' : "") + ' value="' + esc(draft[key] ?? "") + '" placeholder="' + esc(ph || "") + '"></div>';
 }
 function renderEventForm(){
   const d = draft;
@@ -802,7 +802,8 @@ function renderEventForm(){
     '<p class="gl">When and where</p><div class="grp">' + f("Date", "event_date", "", "date") + f("Date text", "date_label", "Sunday, 29 November") + f("Time", "time_label", "5:00 – 7:00 PM") + f("Venue", "venue", "Tower Park, Anna Nagar") + f("Maps link", "maps_url", "Paste Google Maps link", "url") + f("Who it's for", "audience", "Girls only") + "</div>" +
     '<p class="gf">Leave "Date text" empty and it\'s filled in from the date. "Who it\'s for" shows on the event page only; leave it empty to hide it.</p>' +
 
-    '<p class="gl">Tickets</p><div class="grp">' + f("Price", "price", "₹499") + "</div>" +
+    '<p class="gl">Tickets</p><div class="grp">' + f("Price", "price", "₹499") + f("Total spots", "spots_total", "15", "number") + f("Spots booked", "spots_booked", "12", "number") + "</div>" +
+    '<p class="gf">Shown on galcode.in/events as "12/15 booked". Update "Spots booked" as girls pay. Leave "Total spots" empty to hide it.</p>' +
     '<p class="gl">How people pay</p><div class="seg" id="evPay"><button data-p="external" class="' + ((d.payment_mode || "external") === "external" ? "on" : "") + '">External link</button><button data-p="gateway" class="' + (d.payment_mode === "gateway" ? "on" : "") + '">Payment gateway</button></div>' +
     ((d.payment_mode || "external") === "external"
       ? '<div style="height:10px"></div><div class="grp">' + f("Payment link", "booking_url", "https://…", "url") + '</div><p class="gf">After the form, people are sent straight to this link to pay. No receipt is shown. Leave empty while payments aren\'t open: they\'ll see "You\'re on the list".</p>'
@@ -897,6 +898,7 @@ $("evForm").addEventListener("click", async e => {
   }
 });
 $("evCancel").onclick = () => $("evSheet").classList.remove("show");
+const toCount = v => (v === null || v === undefined || String(v).trim() === "" || isNaN(+v)) ? null : Math.max(0, Math.round(+v));
 $("evSave").onclick = async () => {
   const d = draft;
   if (!d.title.trim()) return toast("Add a title first");
@@ -909,7 +911,7 @@ $("evSave").onclick = async () => {
   d.activities = (d.activities || []).filter(x => x.title.trim()).map(x => ({title:x.title.trim(), price:(x.price || "").trim(), note:(x.note || "").trim()}));
   d.agenda = d.agenda.filter(a => a.title.trim());
   d.faqs = d.faqs.filter(q => q.q.trim() && q.a.trim());
-  const row = {slug:d.slug, title:d.title.trim(), title_em:d.title_em.trim(), status:d.status, event_date:d.event_date || null, date_label:d.date_label, time_label:d.time_label, venue:d.venue, maps_url:d.maps_url, audience:(d.audience ?? "").trim(), payment_mode:d.payment_mode || "external", price:d.price, booking_url:d.booking_url, about:d.about, photo_url:d.photo_url, included:d.included, not_included:d.not_included, activities:d.activities, show_not_included:d.show_not_included !== false, show_activities:d.show_activities !== false, agenda:d.agenda, diary:d.diary, faqs:d.faqs, sort:d.sort};
+  const row = {slug:d.slug, title:d.title.trim(), title_em:d.title_em.trim(), status:d.status, event_date:d.event_date || null, date_label:d.date_label, time_label:d.time_label, venue:d.venue, maps_url:d.maps_url, audience:(d.audience ?? "").trim(), payment_mode:d.payment_mode || "external", price:d.price, booking_url:d.booking_url, about:d.about, photo_url:d.photo_url, included:d.included, not_included:d.not_included, activities:d.activities, show_not_included:d.show_not_included !== false, show_activities:d.show_activities !== false, spots_total:toCount(d.spots_total), spots_booked:toCount(d.spots_booked), agenda:d.agenda, diary:d.diary, faqs:d.faqs, sort:d.sort};
   $("evSave").disabled = true;
   const res = d.id ? await db.from("events").update(row).eq("id", d.id) : await db.from("events").insert(row);
   $("evSave").disabled = false;
