@@ -131,6 +131,10 @@
   .login .grp input{width:100%;border:0;outline:0;padding:15px 16px;font-size:17px}
   .msg{text-align:center;font-size:14.5px;margin-top:14px;color:var(--muted);line-height:1.5}
   .msg.err{color:var(--red)}
+  .login .seg{margin:0 0 16px}
+  .login .code-in{text-align:center!important;font-size:26px!important;letter-spacing:.4em;padding-left:calc(16px + .4em)!important}
+  .login .row2{display:flex;justify-content:space-between;margin-top:14px;font-size:14.5px}
+  .login .row2 button[disabled]{color:var(--muted)}
 
   /* Toast */
   .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:rgba(28,28,30,.92);color:#fff;padding:11px 18px;border-radius:99px;font-size:14.5px;opacity:0;transition:.25s;z-index:60;pointer-events:none;white-space:nowrap}
@@ -211,7 +215,30 @@
 <!-- Login -->
 <div class="login" id="login" hidden>
   <h1>galcode <em>admin</em></h1>
-  <p>Sign in with your username and password.</p>
+  <p id="loginLead">Sign in with a code sent to your email.</p>
+  <div class="seg" id="loginMode"><button type="button" data-lm="code">Email code</button><button type="button" data-lm="pass">Password</button></div>
+
+  <div id="lmCode">
+    <div id="otp1">
+      <form class="grp" id="otpForm1" autocomplete="on">
+        <div class="fld"><input id="otpEmail" type="email" name="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Email" style="text-align:left"></div>
+        <button type="submit" hidden></button>
+      </form>
+      <div style="height:14px"></div>
+      <button class="btn" id="otpSend" type="button">Send code</button>
+    </div>
+    <div id="otp2" hidden>
+      <form class="grp" id="otpForm2">
+        <div class="fld"><input id="otpCode" class="code-in" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="······" aria-label="6-digit code"></div>
+        <button type="submit" hidden></button>
+      </form>
+      <div style="height:14px"></div>
+      <button class="btn" id="otpGo" type="button">Sign in</button>
+      <div class="row2"><button type="button" class="link" id="otpChange">Change email</button><button type="button" class="link" id="otpResend">Resend code</button></div>
+    </div>
+  </div>
+
+  <div id="lmPass" hidden>
   <form class="grp" id="loginForm" autocomplete="on">
     <div class="fld"><input id="loginUser" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Username" style="text-align:left"></div>
     <div class="fld"><input id="loginPass" name="password" type="password" autocomplete="current-password" placeholder="Password" style="text-align:left"><button type="button" id="showPass" class="link" style="font-size:14px;flex:none">Show</button></div>
@@ -219,6 +246,7 @@
   </form>
   <div style="height:14px"></div>
   <button class="btn" id="loginBtn">Sign in</button>
+  </div>
   <p class="msg" id="loginMsg"></p>
 </div>
 
@@ -438,6 +466,53 @@ async function doLogin(){
   $("loginPass").value = "";
   boot();
 }
+/* Sign in with a 6-digit code sent to a team email */
+let otpEmail = "", otpTimer = null;
+function setLoginMode(m){
+  try { localStorage.setItem("gc_admin_login", m); } catch {}
+  $("loginMode").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.lm === m));
+  $("lmCode").hidden = m !== "code"; $("lmPass").hidden = m !== "pass";
+  $("loginLead").textContent = m === "code" ? "Sign in with a code sent to your email." : "Sign in with your username and password.";
+  $("loginMsg").textContent = ""; $("loginMsg").classList.remove("err");
+}
+$("loginMode").onclick = e => { const b = e.target.closest("[data-lm]"); if (b) setLoginMode(b.dataset.lm); };
+setLoginMode((() => { try { return localStorage.getItem("gc_admin_login") === "pass" ? "pass" : "code"; } catch { return "code"; } })());
+function otpStep(n){ $("otp1").hidden = n !== 1; $("otp2").hidden = n !== 2; if (n === 2){ $("otpCode").value = ""; setTimeout(() => $("otpCode").focus(), 50); } }
+function otpCooldown(){
+  let t = 30; clearInterval(otpTimer); $("otpResend").disabled = true; $("otpResend").textContent = "Resend in " + t + "s";
+  otpTimer = setInterval(() => { t--; if (t <= 0){ clearInterval(otpTimer); $("otpResend").disabled = false; $("otpResend").textContent = "Resend code"; } else $("otpResend").textContent = "Resend in " + t + "s"; }, 1000);
+}
+async function otpSend(resend){
+  const email = resend ? otpEmail : $("otpEmail").value.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ showLogin("Enter your email address.", true); return; }
+  $("otpSend").disabled = true; $("otpSend").textContent = "Sending…";
+  const { error } = await db.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+  $("otpSend").disabled = false; $("otpSend").textContent = "Send code";
+  if (error){
+    const m = String(error.message || "");
+    showLogin(/rate|seconds|too many/i.test(m) ? "Too many tries. Wait a minute and try again." : /signups? not allowed|not found|user/i.test(m) ? "That email isn't on the galcode team." : "Couldn't send the code: " + m, true);
+    return;
+  }
+  otpEmail = email; otpStep(2); otpCooldown();
+  showLogin("We sent a 6-digit code to " + email + ". It can take a minute. Check spam too.");
+}
+async function otpVerify(){
+  const tok = $("otpCode").value.replace(/\D/g, "");
+  if (tok.length !== 6){ showLogin("Enter the 6-digit code from your email.", true); return; }
+  $("otpGo").disabled = true; $("otpGo").textContent = "Checking…";
+  const { data, error } = await db.auth.verifyOtp({ email: otpEmail, token: tok, type: "email" });
+  $("otpGo").disabled = false; $("otpGo").textContent = "Sign in";
+  if (error || !data || !data.session){ showLogin("That code didn't work. Check it, or resend a new one.", true); return; }
+  boot();
+}
+$("otpSend").onclick = () => otpSend(false);
+$("otpForm1").onsubmit = e => { e.preventDefault(); otpSend(false); };
+$("otpGo").onclick = otpVerify;
+$("otpForm2").onsubmit = e => { e.preventDefault(); otpVerify(); };
+$("otpCode").oninput = e => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 6); if (e.target.value.length === 6) otpVerify(); };
+$("otpResend").onclick = () => { if (!$("otpResend").disabled) otpSend(true); };
+$("otpChange").onclick = () => { otpStep(1); showLogin(""); };
+
 $("loginBtn").onclick = doLogin;
 $("loginForm").onsubmit = e => { e.preventDefault(); doLogin(); };
 $("showPass").onclick = () => { const p = $("loginPass"); p.type = p.type === "password" ? "text" : "password"; $("showPass").textContent = p.type === "password" ? "Show" : "Hide"; };
