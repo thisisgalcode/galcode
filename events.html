@@ -40,9 +40,6 @@
   .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(48px,14vw,64px);line-height:.95;letter-spacing:-.02em;color:var(--pink)}
   .hero h1 em{display:block;color:var(--ink)}
   .hero p{max-width:320px;margin-top:16px;font-size:15px;line-height:1.6;color:var(--ink-2)}
-  .list-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;margin-bottom:16px;border-bottom:1px solid rgba(58,10,28,.14)}
-  .list-head b{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--ink)}
-  .list-head span{font-size:12.5px;color:var(--muted)}
 
   /* Tickets */
   .tickets{display:flex;flex-direction:column;gap:16px}
@@ -151,8 +148,6 @@
     <h1>Upcoming <em>events in Chennai</em></h1>
     <p>Girls-only plans you can actually join. Come solo, leave with a group chat.</p>
   </section>
-
-  <div class="list-head" id="listHead"><b>Now booking</b><span id="listCount"></span></div>
 
   <div class="tickets" id="tickets" aria-live="polite">
     <div class="tk-w sk t1" aria-hidden="true"><div class="tk"></div></div>
@@ -286,9 +281,6 @@ function spotsHTML(e){
 
 function renderTickets(){
   const list = EVENTS.filter(e => e.status === "live" || e.status === "soon");
-  const nLive = list.filter(e => e.status === "live").length;
-  $("listHead").querySelector("b").textContent = nLive ? "Now booking" : "Coming up";
-  $("listCount").textContent = list.length ? list.length + (list.length === 1 ? " event" : " events") : "";
   $("tickets").innerHTML = list.length
     ? list.map(ticketHTML).join("")
     : '<div class="empty"><b>New dates soon</b>Join the WhatsApp community below to hear the moment they drop.</div>';

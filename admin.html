@@ -913,10 +913,15 @@ $("evSave").onclick = async () => {
   d.faqs = d.faqs.filter(q => q.q.trim() && q.a.trim());
   const row = {slug:d.slug, title:d.title.trim(), title_em:d.title_em.trim(), status:d.status, event_date:d.event_date || null, date_label:d.date_label, time_label:d.time_label, venue:d.venue, maps_url:d.maps_url, audience:(d.audience ?? "").trim(), payment_mode:d.payment_mode || "external", price:d.price, booking_url:d.booking_url, about:d.about, photo_url:d.photo_url, included:d.included, not_included:d.not_included, activities:d.activities, show_not_included:d.show_not_included !== false, show_activities:d.show_activities !== false, spots_total:toCount(d.spots_total), spots_booked:toCount(d.spots_booked), agenda:d.agenda, diary:d.diary, faqs:d.faqs, sort:d.sort};
   $("evSave").disabled = true;
-  const res = d.id ? await db.from("events").update(row).eq("id", d.id) : await db.from("events").insert(row);
+  const put = r => d.id ? db.from("events").update(r).eq("id", d.id) : db.from("events").insert(r);
+  let res = await put(row), noSpots = false;
+  if (res.error && /spots_(total|booked)/.test(res.error.message || "")){
+    delete row.spots_total; delete row.spots_booked; noSpots = true;
+    res = await put(row);
+  }
   $("evSave").disabled = false;
   if (res.error) return toast("Couldn't save: " + res.error.message);
-  $("evSheet").classList.remove("show"); toast("Saved. It's on the website now."); loadAll();
+  $("evSheet").classList.remove("show"); toast(noSpots ? "Saved. Spots need a quick database update first." : "Saved. It's on the website now."); loadAll();
 };
 
 /* ================= Insights ================= */
