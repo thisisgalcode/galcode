@@ -273,6 +273,17 @@
   </section>
 
   <!-- Bookings -->
+  <section class="wrap tab-view" data-tab="accounts" hidden>
+    <h1 class="big">Accounts</h1>
+    <div class="stats">
+      <div class="stat"><small>Total accounts</small><b id="acTotal">–</b></div>
+      <div class="stat"><small>This week</small><b id="acWeek" style="color:var(--pink)">–</b></div>
+    </div>
+    <p class="gl">Newest first</p>
+    <div class="grp" id="acList"><div class="spin"></div></div>
+    <p class="gf">Girls who made an account on galcode.in to see their tickets. Your team's own logins aren't counted.</p>
+  </section>
+
   <section class="wrap tab-view" data-tab="bookings" hidden>
     <h1 class="big">Bookings</h1>
     <div class="seg" id="bkStatus" style="margin-bottom:10px"><button data-st="all" class="on">All</button><button data-st="complete">Complete</button><button data-st="incomplete">Incomplete</button></div>
@@ -368,6 +379,7 @@
   <nav class="tabs">
     <button data-go="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
     <button data-go="bookings"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2"/></svg>Bookings</button>
+    <button data-go="accounts"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="3.2"/><path d="M6.2 18.6c1.3-2.2 3.4-3.4 5.8-3.4s4.5 1.2 5.8 3.4"/></svg>Accounts</button>
     <button data-go="doubts"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3.5 21l1.4-5A8.5 8.5 0 1 1 21 12z"/><path d="M9.8 9.6a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .8-1 1.4"/><path d="M12 15.9v.1"/></svg>Doubts<i class="tdot" id="dqDot" hidden></i></button>
     <button data-go="events"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Events</button>
     <button data-go="insights"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Insights</button>
@@ -386,6 +398,11 @@
 <div class="sheet" id="pSheet">
   <div class="nav"><button id="pBack">‹ Back</button><b>Booking</b><span style="min-width:70px"></span></div>
   <div class="wrap" id="pBody"></div>
+</div>
+
+<div class="sheet" id="acSheet">
+  <div class="nav"><button id="acBack">‹ Back</button><b>Account</b><span style="min-width:70px"></span></div>
+  <div class="wrap" id="acBody"></div>
 </div>
 
 <!-- Auto DM: reel editor -->
@@ -751,6 +768,47 @@ function openPerson(id){
 }
 $("pBack").onclick = () => $("pSheet").classList.remove("show");
 const confirmBox = msg => window.confirm(msg);
+
+/* ================= Accounts ================= */
+let ACCOUNTS = [];
+const acName = a => (a.full_name || "").trim() || (a.email || "").split("@")[0];
+function acAvatar(a, size){
+  const url = /^https:\/\//i.test(a.avatar_url || "") ? a.avatar_url : "";
+  const st = (size ? "width:" + size + "px;height:" + size + "px;font-size:" + Math.round(size * .36) + "px;margin:0 auto;" : "") + (url ? "background:url('" + cssUrl(url) + "') center/cover;" : "");
+  return '<span class="av" style="' + st + '">' + (url ? "" : esc(initials(acName(a)))) + "</span>";
+}
+async function loadAccounts(){
+  $("acList").innerHTML = '<div class="spin"></div>';
+  const { data, error } = await db.rpc("admin_accounts");
+  if (error){ $("acList").innerHTML = '<p class="empty">Couldn\'t load accounts: ' + esc(error.message) + "</p>"; return; }
+  ACCOUNTS = data || [];
+  const weekAgo = Date.now() - 7 * 864e5, week = ACCOUNTS.filter(a => new Date(a.created_at) >= weekAgo).length;
+  $("acTotal").textContent = ACCOUNTS.length;
+  $("acWeek").textContent = week ? "+" + week : "0";
+  $("acList").innerHTML = ACCOUNTS.length ? ACCOUNTS.map(a =>
+    '<button class="row ic tap" data-ac="' + esc(a.id) + '">' + acAvatar(a) + '<span class="t"><b>' + esc(acName(a)) + "</b><small>Joined " + new Date(a.created_at).toLocaleDateString("en-IN", {day:"numeric", month:"short"}) + (Number(a.tickets) ? " · " + a.tickets + (a.tickets == 1 ? " ticket" : " tickets") : "") + '</small></span><span class="chev">›</span></button>'
+  ).join("") : '<p class="empty">No accounts yet. When a girl signs up on galcode.in, she shows up here.</p>';
+}
+$("acList").onclick = e => { const b = e.target.closest("[data-ac]"); if (b) openAccount(b.dataset.ac); };
+function openAccount(id){
+  const a = ACCOUNTS.find(x => x.id === id); if (!a) return;
+  const ph = a.phone || "", wa = ph ? "https://wa.me/" + ph.replace(/\D/g, "") : "";
+  const when = d => d ? new Date(d).toLocaleString("en-IN", {dateStyle:"medium", timeStyle:"short"}) : "—";
+  $("acBody").innerHTML =
+    '<div style="text-align:center;margin:18px 0 6px">' + acAvatar(a, 72) + '<h2 style="font-size:24px;margin-top:12px">' + esc(acName(a)) + '</h2><p style="color:var(--muted);margin-top:4px">' + esc(a.email || "") + "</p></div>" +
+    '<div class="grp person" style="margin-top:18px">' +
+      '<div class="row"><span class="t"><small>Phone</small><b>' + (ph ? '<a href="tel:' + esc(ph) + '">' + esc(ph) + "</a>" : "—") + "</b></span></div>" +
+      '<div class="row"><span class="t"><small>Email</small><b>' + (a.email ? '<a href="mailto:' + esc(a.email) + '">' + esc(a.email) + "</a>" : "—") + "</b></span></div>" +
+      '<div class="row"><span class="t"><small>Joined</small><b>' + when(a.created_at) + "</b></span></div>" +
+      '<div class="row"><span class="t"><small>Last active</small><b>' + when(a.last_sign_in_at) + "</b></span></div>" +
+      '<div class="row"><span class="t"><small>Tickets booked</small><b>' + (Number(a.tickets) || 0) + "</b></span></div>" +
+    "</div>" +
+    (wa ? '<div style="height:22px"></div><a class="btn" style="display:grid;place-items:center;text-decoration:none" href="' + esc(wa) + '" target="_blank" rel="noopener">Message on WhatsApp</a>' : "") +
+    (a.email ? '<div style="height:12px"></div><a class="btn ghost" style="display:grid;place-items:center;text-decoration:none" href="mailto:' + esc(a.email) + '">Email her</a>' : "");
+  $("acSheet").classList.add("show"); $("acSheet").scrollTop = 0;
+}
+$("acBack").onclick = () => $("acSheet").classList.remove("show");
+document.querySelector('.tabs [data-go="accounts"]').addEventListener("click", loadAccounts);
 
 /* ================= Events list ================= */
 function renderEvents(){
