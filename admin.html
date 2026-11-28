@@ -1195,7 +1195,8 @@ $("teamAdd").onclick = async () => {
 };
 
 /* ================= Auto DM ================= */
-const AUTODM_API = "https://galcode-autodm.thisisgalcode.workers.dev";
+// Reel list comes through galcode's own site (see vercel.json), so it loads on galcode.in and galcode.vercel.app alike
+const AUTODM_MEDIA = "/api/autodm-media";
 const AD_ACCOUNTS = [{id:"17841435710872356", name:"@thisisgalcode"}, {id:"17841469055525280", name:"@ft.rakshaa"}];
 const AD_LIMITS = {reply:300, dm:640, button_text:20};
 let adAcct = AD_ACCOUNTS[0].id, AD_MEDIA = {}, AD_NEXT = {}, AD_ERR = {}, AD_RULES = {}, AD_PRESETS = [], adReady = false, adDraft = null, adMedia = null, adDirty = false;
@@ -1221,7 +1222,7 @@ async function adFetch(acct, more){
   renderAD();
   try {
     const after = more && AD_NEXT[acct] ? "&after=" + encodeURIComponent(AD_NEXT[acct]) : "";
-    const res = await fetch(AUTODM_API + "/media?account=" + encodeURIComponent(acct) + after);
+    const res = await fetch(AUTODM_MEDIA + "?account=" + encodeURIComponent(acct) + after);
     const j = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(j.error || "Couldn't load");
     AD_MEDIA[acct] = (more ? (AD_MEDIA[acct] || []) : []).concat(j.items || []);

@@ -1,7 +1,8 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/events/:slug", "destination": "/" }
+    { "source": "/events/:slug", "destination": "/" },
+    { "source": "/api/autodm-media", "destination": "https://galcode-autodm.thisisgalcode.workers.dev/media" }
   ],
   "crons": [
     { "path": "/api/reminders", "schedule": "30 12 * * *" }
