@@ -20,7 +20,7 @@
 
 const SUPABASE_URL = "https://hbhhtmxabsjxwiirancm.supabase.co";
 const SUPABASE_KEY = "sb_publishable_3pvwaKstZSHy0fN8P6nR6A_7bP6mEY8"; // public key, same as the website
-const ALLOWED_ORIGINS = ["https://galcode.vercel.app"];
+const ALLOWED_ORIGINS = ["https://www.galcode.in", "https://galcode.in", "https://galcode.vercel.app"];
 
 // Instagram-login tokens (start with "IG") use graph.instagram.com; other tokens use graph.facebook.com
 const apiFor = (token) =>
@@ -251,7 +251,7 @@ const DEFAULT_RULE = {
   reply: "Check your DMs for the details!",
   dm: "Hi girlie! Thanks for showing interest in our Sunset Girlies Run. We are galcode, a girls-only community based in Chennai built for girls by a girl's girl. To get more event details and reserve your spot, press the button below!",
   button_text: "Sunset Girlies Run",
-  button_link: "https://galcode.vercel.app/#sunset-run-club",
+  button_link: "https://galcode.in/events/sunset-run-club",
 };
 
 async function defaultRule(API, token, mediaId) {

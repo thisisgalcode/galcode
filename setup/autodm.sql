@@ -68,5 +68,5 @@ select 'galcode default', 'all',
        'Check ur dms for more details!',
        E'galcode is a girls-only community based in Chennai, built by a girl''s girl.\nTo join our exclusive girls only events, Click the button below⬇️',
        'Girls Only Events',
-       'https://galcode.vercel.app/'
+       'https://galcode.in/'
 where not exists (select 1 from public.autodm_presets where name = 'galcode default');
