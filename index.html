@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F4ECE1">
-<script>/* galcode.in/events/<slug> opens that event's page */(function(){var m=location.pathname.match(/^\/events\/([^\/]+)\/?$/);if(m){history.replaceState(null,"","/"+location.search+"#"+m[1]);addEventListener("DOMContentLoaded",function(){document.querySelectorAll("a.back").forEach(function(a){a.href="/events";});});}})();</script>
+<script>/* galcode.in/events/<slug> opens that event's page */(function(){var m=location.pathname.match(/^\/events\/([^\/]+)\/?$/);if(m){history.replaceState(null,"","/"+location.search+"#"+m[1]);addEventListener("DOMContentLoaded",function(){document.querySelectorAll("a.back").forEach(function(a){a.href="/events";});});}
+/* An event link: keep the home page hidden until the event is ready, so it doesn't flash */var h=location.hash.slice(1);if(h&&h!=="signin"&&h!=="account")document.documentElement.classList.add("gc-wait");})();</script>
 <title>galcode — women's community</title>
 <meta name="description" content="A circle of women in Chennai who meet, make things and lift each other up. Girls-only events.">
 <meta property="og:type" content="website">
@@ -512,6 +513,11 @@
   .poster-cta{text-align:center}
   .doubt-w{display:block;margin:12px auto 0}
   .ev .pill.soon{background:rgba(58,10,28,.08);color:var(--ink)}
+
+  /* Event link still loading: show nothing but a soft dot (no home-page flash) */
+  html.gc-wait #v-home,html.gc-wait .site-foot,html.gc-wait .bar{display:none!important}
+  html.gc-wait body::after{content:"";position:fixed;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#E8175D;animation:gcwait .8s ease-in-out infinite alternate}
+  @keyframes gcwait{from{opacity:.2;transform:scale(.7)}to{opacity:.9;transform:scale(1.15)}}
 
   /* =================== Beige editorial theme =================== */
   :root{--bg:#F4ECE1;--card:#FFFCF7;--ink:#3A0A1C;--ink-2:#6A5348;--muted:#9C8574;--line:#E9DCCB;--pink:#E8175D;--pink-d:#C40F4C;--gold:#B8892B;--yellow:#B8892B;--blush:#F6E3E6}
@@ -1323,10 +1329,15 @@ function renderEvent(ev){
 }
 
 /* ---------- Routing ---------- */
-let DATA_READY = false, lastView = "";
+let DATA_READY = false, WAIT_OVER = false, lastView = "";
+/* Event handed over by a ticket on /events, so its page shows instantly */
+const PREFILL = (() => { try { const p = JSON.parse(sessionStorage.getItem("gc_prefill") || "null"); sessionStorage.removeItem("gc_prefill"); return p && p.status === "live" && p.slug ? p : null; } catch { return null; } })();
 function route(){
   const slug = decodeURIComponent(location.hash.slice(1));
-  const ev = EVENTS.find(e => e.slug === slug && e.status === "live");
+  let ev = EVENTS.find(e => e.slug === slug && e.status === "live");
+  const waiting = !DATA_READY && !!db && !WAIT_OVER && !!slug && slug !== "signin" && slug !== "account";
+  if (waiting) ev = PREFILL && PREFILL.slug === slug ? PREFILL : null;
+  document.documentElement.classList.toggle("gc-wait", waiting && !ev);
   if (ev && ev !== curEvent) renderEvent(ev);
   if (DATA_READY){
     const viewKey = ev ? "e:" + ev.id : "home";
@@ -1340,7 +1351,7 @@ function route(){
   $("v-account").classList.toggle("on", ac);
   if (ac) accFill();
   if (si){ siSetMode(siMode); siStep(1); }
-  $("v-home").classList.toggle("on", !ev && !si && !ac);
+  $("v-home").classList.toggle("on", !ev && !si && !ac && !waiting);
   $("v-event").classList.toggle("on", !!ev);
   document.body.classList.toggle("ev-view", !!ev);
   document.body.classList.toggle("si-view", si || ac);
@@ -1899,8 +1910,9 @@ renderHome(); route();
     if (!c.error && c.data) c.data.forEach(r => CONTENT[r.key] = r.value);
     if (!e.error && e.data) EVENTS = e.data;
     curEvent = null; DATA_READY = true; renderHome(); route();
-  } catch (err) { console.warn("galcode: using built-in content", err); }
+  } catch (err) { console.warn("galcode: using built-in content", err); WAIT_OVER = true; route(); }
 })();
+setTimeout(() => { if (!DATA_READY){ WAIT_OVER = true; route(); } }, 6000);
 </script>
 <script>
 (function(){

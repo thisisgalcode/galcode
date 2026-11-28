@@ -345,7 +345,12 @@ function renderTickets(){
 /* Tap a ticket: open the event page */
 document.addEventListener("click", e => {
   const a = e.target.closest("a.tk-w");
-  if (a){ track("ticket_click", a.dataset.id); return; }
+  if (a){
+    track("ticket_click", a.dataset.id);
+    const ev = EVENTS.find(x => String(x.id) === a.dataset.id);
+    try { if (ev) sessionStorage.setItem("gc_prefill", JSON.stringify(ev)); } catch {}
+    return;
+  }
   const w = e.target.closest("[data-wl]");
   if (w){ const ev = EVENTS.find(x => String(x.id) === w.dataset.wl); if (ev) openWaitlist(ev); return; }
   const c = e.target.closest("[data-close]");
