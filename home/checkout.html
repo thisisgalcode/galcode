@@ -150,7 +150,7 @@ function fail(msg, html){
 async function startCheckout(){
   if (!SLUG) return fail("Pick an event", "Choose an event on our home page to book your spot.");
   const { data, error } = await db.from("events").select("*").eq("slug", SLUG).eq("status", "live").maybeSingle();
-  if (error || !data) return fail("This event isn't open", "Booking for this event isn't open right now. Check our home page for what's coming up.");
+  if (error || !data || data.invite_only) return fail("This event isn't open", "Booking for this event isn't open right now. Check our home page for what's coming up.");
   EV = data;
   $("backLink").href = "/home#" + encodeURIComponent(EV.slug);
   try { ME = JSON.parse(sessionStorage.getItem(KEY) || "{}"); } catch { ME = {}; }

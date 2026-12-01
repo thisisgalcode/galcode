@@ -89,3 +89,56 @@ galcode`;
 
   return { subject, html, text };
 }
+
+// "You're in" email for invite-only events: cream ticket card, one button to the event page.
+export function inviteEmail({ name, event, link }) {
+  const first = String(name || "").trim().split(/\s+/)[0] || "you";
+  const title = plainTitle(event);
+  const when = [event.date_label, event.time_label].filter(Boolean).join(" · ");
+  const subject = "you're in ✦ " + title;
+  const html =
+`<!doctype html><html><body style="margin:0;padding:0;background:#F4ECE1;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4ECE1;padding:24px 12px;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;">
+<tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;">
+<tr><td style="padding:4px 6px 0;">
+  <div style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:22px;color:#E8175D;">galcode</div>
+  <div style="font-family:Georgia,'Times New Roman',serif;font-size:32px;line-height:1.1;color:#3A0A1C;margin-top:18px;">You're in, <i>${esc(first)}.</i></div>
+  <div style="font-size:15px;line-height:1.6;color:#6A5348;margin-top:8px;">Your application was approved. Here's your invite.</div>
+</td></tr>
+<tr><td style="padding:18px 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFFCF7;border:1px solid #E9DCCB;border-radius:16px;">
+  <tr><td style="padding:18px 20px 14px;">
+    <span style="display:inline-block;font-size:12px;background:#FCE8EF;color:#C40F4C;border-radius:99px;padding:4px 10px;">✓ On the guest list</span>
+    <div style="font-family:Georgia,'Times New Roman',serif;font-size:24px;line-height:1.2;color:#3A0A1C;margin-top:10px;">${esc(title)}</div>
+    ${when ? `<div style="font-size:14px;color:#6A5348;margin-top:4px;">${esc(when)}</div>` : ""}
+  </td></tr>
+  ${event.venue ? `<tr><td style="border-top:2px dashed #E9DCCB;padding:12px 20px;font-size:14px;color:#3A0A1C;">
+    <span style="color:#9C8574;">Venue</span><span style="float:right;">${esc(event.venue)}</span>
+  </td></tr>` : ""}
+  </table>
+</td></tr>
+<tr><td style="padding:20px 0 0;" align="center">
+  <a href="${esc(link)}" style="display:block;background:#E8175D;color:#ffffff;text-decoration:none;border-radius:99px;padding:14px 22px;font-size:15px;font-weight:600;text-align:center;">View event details</a>
+</td></tr>
+<tr><td style="padding:14px 6px 0;font-size:13px;line-height:1.6;color:#9C8574;text-align:center;">
+  Confirm your spot and pay on the event page. This link is just for you.
+</td></tr>
+</table>
+<div style="font-size:11px;color:#a08a6c;margin-top:22px;">galcode · a girls-only community in Chennai · <a href="https://galcode.in" style="color:#a08a6c;">galcode.in</a></div>
+</td></tr></table></body></html>`;
+
+  const text =
+`You're in, ${first}.
+
+Your application for ${title} was approved.
+${when}${event.venue ? "\n" + event.venue : ""}
+
+View event details, then confirm your spot and pay:
+${link}
+
+This link is just for you.
+galcode`;
+
+  return { subject, html, text };
+}

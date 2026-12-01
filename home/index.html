@@ -1888,7 +1888,7 @@ renderHome(); route();
       db.from("events").select("*").in("status", ["live","soon"]).order("sort").order("event_date")
     ]);
     if (!c.error && c.data) c.data.forEach(r => CONTENT[r.key] = r.value);
-    if (!e.error && e.data) EVENTS = e.data;
+    if (!e.error && e.data) EVENTS = e.data.filter(x => !x.invite_only); // invite-only events are booked through galcode.in only
     curEvent = null; DATA_READY = true; renderHome(); route();
   } catch (err) { console.warn("galcode: using built-in content", err); }
 })();

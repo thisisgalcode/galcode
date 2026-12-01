@@ -207,6 +207,36 @@
   .ad-head p{font-size:14.5px;color:var(--ink2);line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .ad-err{color:var(--red);font-size:14px;margin:10px 16px 0;line-height:1.45}
   .count{font-size:12px;color:var(--muted);text-align:right;padding:0 16px 8px}
+  /* Invites */
+  .iv-tbl{min-width:0}
+  .iv-tbl tbody tr{cursor:default}
+  .iv-tbl tbody tr:active td{background:inherit}
+  .iv-tbl td.iv-why{white-space:normal;min-width:200px;max-width:300px;line-height:1.45;color:var(--ink2)}
+  .iv-tbl td:first-child{white-space:normal;min-width:96px}
+  .iv-tbl td a{color:var(--pink);text-decoration:none}
+  .iv-tbl th.iv-act,.iv-tbl td.iv-act{position:sticky;right:0;text-align:center;box-shadow:-.5px 0 0 var(--sep)}
+  .iv-tbl td.iv-act{background:var(--card);z-index:1;min-width:118px}
+  .iv-tbl th.iv-act{background:#FAFAFC;z-index:2}
+  .iv-ok{background:var(--pink);color:#fff;border-radius:99px;padding:8px 16px;font-size:14px;font-weight:600;min-width:94px}
+  .iv-ok[disabled]{opacity:.55}
+  .iv-ok.sm{padding:6px 12px;font-size:13px;min-width:0;margin-top:6px}
+  .iv-ln{display:block;margin:6px auto 0;font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+  .iv-ln.pk{color:var(--pink)}
+  .iv-tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;margin:6px 4px 0 0}
+  .iv-tag.hold{background:#FFF4CC;color:#8A6500}
+  .iv-tag.match{background:var(--pink-soft);color:#C2185B}
+  @media (max-width:520px){
+    .iv-tbl td,.iv-tbl th{padding:10px 9px}
+    .iv-tbl td:first-child{min-width:70px;max-width:84px}
+    .iv-tbl td.iv-why{min-width:136px;max-width:136px;font-size:13.5px}
+    .iv-tbl th.iv-whyh{white-space:normal;max-width:136px}
+    .iv-tbl td.iv-act{min-width:92px}
+    .iv-ok{padding:7px 12px;min-width:0;font-size:13.5px}
+    .tabs button{font-size:9.5px;white-space:nowrap;letter-spacing:-.01em}
+  }
+  .kw.hold span{background:#FFF4CC;color:#8A6500}
+  .kw.hold span button{background:rgba(138,101,0,.12);color:#8A6500}
+  .kw .kw-none{color:var(--muted);font-size:14.5px;padding:4px 0}
   .unsaved{display:inline-block;font-size:12px;color:#FF9500;font-weight:600;margin-left:6px}
 </style>
 </head>
@@ -312,6 +342,28 @@
     </div>
   </section>
 
+  <!-- Invites -->
+  <section class="wrap tab-view" data-tab="invites" hidden>
+    <h1 class="big">Invites</h1>
+    <div class="seg" id="ivStatus" style="margin-bottom:10px"><button data-st="pending" class="on">New</button><button data-st="approved">Approved</button><button data-st="declined">Declined</button><button data-st="all">All</button></div>
+    <select class="sel" id="ivEvent"></select>
+    <div class="search"><span style="color:var(--muted)">⌕</span><input id="ivSearch" placeholder="Search name, phone, email or answer" type="search"></div>
+    <div class="tbl-wrap"><table class="tbl iv-tbl"><thead><tr><th>Name</th><th class="iv-whyh">Why she wants to join</th><th>Event</th><th>Phone</th><th>Email</th><th>Instagram</th><th>Applied</th><th class="iv-act">Approve</th></tr></thead><tbody id="ivList"></tbody></table></div>
+    <p class="gf" id="ivCount"></p>
+    <div style="height:16px"></div>
+    <button class="btn ghost" id="ivExport">Download as Excel (CSV)</button>
+
+    <div id="ivRulesWrap">
+    <p class="gl" style="margin-top:30px">Auto-approve</p>
+    <div class="grp"><div class="row"><span class="t"><b>Approve by words</b><small>Approves and emails her the invite straight away</small></span><button class="switch" id="ivAuto" aria-label="Auto-approve by words"></button></div></div>
+    <p class="gl">Approve straight away if her answer has</p>
+    <div class="grp"><div class="kw" id="ivOkWords"></div><div class="fld" style="border-top:.5px solid var(--sep)"><input id="ivOkIn" placeholder="Add a word, then press Enter" style="text-align:left" autocapitalize="none"></div></div>
+    <p class="gl">Always hold for me if it has</p>
+    <div class="grp"><div class="kw hold" id="ivHoldWords"></div><div class="fld" style="border-top:.5px solid var(--sep)"><input id="ivHoldIn" placeholder="Add a word, then press Enter" style="text-align:left" autocapitalize="none"></div></div>
+    <p class="gf">Only the "Why do you want to join?" answer is checked. Capital letters don't matter, and a word also catches longer forms ("friend" catches "friends"). If an answer has a hold word, it always waits for you. Switch an event to "Invite only" in Events.</p>
+    </div>
+  </section>
+
   <!-- Doubts -->
   <section class="wrap tab-view" data-tab="doubts" hidden>
     <h1 class="big">Doubts</h1>
@@ -379,6 +431,7 @@
   <nav class="tabs">
     <button data-go="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
     <button data-go="bookings"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2"/></svg>Bookings</button>
+    <button data-go="invites"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>Invites<i class="tdot" id="ivDot" hidden></i></button>
     <button data-go="accounts"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="3.2"/><path d="M6.2 18.6c1.3-2.2 3.4-3.4 5.8-3.4s4.5 1.2 5.8 3.4"/></svg>Accounts</button>
     <button data-go="doubts"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3.5 21l1.4-5A8.5 8.5 0 1 1 21 12z"/><path d="M9.8 9.6a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .8-1 1.4"/><path d="M12 15.9v.1"/></svg>Doubts<i class="tdot" id="dqDot" hidden></i></button>
     <button data-go="events"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Events</button>
@@ -555,6 +608,7 @@ async function loadAll(){
   const me = TEAM.find(x => x.email.toLowerCase() === ME.email.toLowerCase());
   $("hiName").textContent = (me && me.name) || toUser(ME.email);
   renderHome(); renderBookings(); renderEvents(); renderSite(); renderTeam(); renderCircle(); renderWaitlist(); renderDoubts();
+  loadInvites();
 }
 const done = b => (b.status || "complete") === "complete";
 const STEP_TXT = {name:"Stopped after name", phone:"Stopped after number", age:"Stopped after age", email:"Didn't tap Pay"};
@@ -689,6 +743,118 @@ document.querySelector('.tabs [data-go="doubts"]').addEventListener("click", asy
   if (!dq.error){ DOUBTS = dq.data || []; renderDoubts(); }
 });
 
+/* ================= Invites ================= */
+let INVITES = [], IVRULES = null, IV_READY = false, ivStatus = "pending", ivFilter = "all";
+async function loadInvites(){
+  const [a, r] = await Promise.all([
+    db.from("invite_applications").select("*").order("created_at", {ascending:false}),
+    db.from("invite_rules").select("*").eq("id", 1).maybeSingle()
+  ]);
+  IV_READY = !a.error;
+  INVITES = a.error ? [] : (a.data || []);
+  IVRULES = r.error ? null : (r.data || {id:1, auto_approve:true, approve_words:[], hold_words:[]});
+  renderInvites(); renderIvRules();
+}
+function ivFiltered(){
+  const q = $("ivSearch").value.trim().toLowerCase();
+  return INVITES.filter(a => (ivFilter === "all" || a.event_id === ivFilter)
+    && (ivStatus === "all" || a.status === ivStatus)
+    && (!q || [a.name, a.phone, a.email, a.instagram, a.why].join(" ").toLowerCase().includes(q)));
+}
+const igUrl = h => "https://instagram.com/" + encodeURIComponent(String(h || "").replace(/^@/, ""));
+function ivAction(a){
+  if (a.status === "pending") return '<button class="iv-ok" data-ivok="' + esc(a.id) + '">Approve</button><button class="iv-ln" data-ivno="' + esc(a.id) + '">Decline</button>';
+  if (a.status === "approved") return '<span class="st ok">Approved</span>' +
+    (a.emailed_at ? "<small>" + (a.auto ? "Auto · " : "") + "Emailed " + ago(a.emailed_at) + '</small><button class="iv-ln" data-ivresend="' + esc(a.id) + '">Resend</button>'
+                  : '<small>' + (a.auto ? "Auto · " : "") + 'Not emailed</small><button class="iv-ln pk" data-ivresend="' + esc(a.id) + '">Send email</button>') +
+    '<button class="iv-ln" data-ivundo="' + esc(a.id) + '">Undo</button>';
+  return '<span class="st no">Declined</span><br><button class="iv-ok sm" data-ivok="' + esc(a.id) + '">Approve</button>';
+}
+function renderInvites(){
+  const fresh = INVITES.filter(a => a.status === "pending").length;
+  $("ivDot").hidden = !fresh; $("ivDot").textContent = fresh > 9 ? "9+" : fresh;
+  const evs = EVENTS.filter(e => e.invite_only || INVITES.some(a => a.event_id === e.id));
+  $("ivEvent").innerHTML = '<option value="all">All invite-only events</option>' + evs.map(e => '<option value="' + e.id + '"' + (ivFilter === e.id ? " selected" : "") + ">" + esc(plainTitle(e)) + "</option>").join("");
+  const empty = msg => '<tr><td colspan="8" class="mut" style="text-align:center;padding:26px;position:static;box-shadow:none;font-weight:400;white-space:normal">' + msg + "</td></tr>";
+  $("ivRulesWrap").hidden = !IV_READY;
+  if (!IV_READY){ $("ivList").innerHTML = empty("Invites need a quick database update first."); $("ivCount").textContent = ""; return; }
+  const list = ivFiltered();
+  $("ivList").innerHTML = list.length ? list.map(a =>
+    "<tr><td>" + esc(a.name) + '</td><td class="iv-why">' + esc(a.why) +
+      ((a.flags || []).length ? "<br>" + a.flags.map(w => '<span class="iv-tag hold">⚑ ' + esc(w) + "</span>").join("") : "") +
+      (a.auto && (a.matched || []).length ? "<br>" + a.matched.map(w => '<span class="iv-tag match">✓ ' + esc(w) + "</span>").join("") : "") +
+    "</td><td>" + esc(evName(a.event_id)) + '</td><td><a href="https://wa.me/' + esc(a.phone.replace(/\D/g, "")) + '" target="_blank" rel="noopener">' + esc(a.phone) + '</a></td><td><a href="mailto:' + esc(a.email) + '">' + esc(a.email) + "</a></td><td>" +
+      (a.instagram ? '<a href="' + esc(igUrl(a.instagram)) + '" target="_blank" rel="noopener">' + esc(a.instagram) + "</a>" : '<span class="mut">—</span>') +
+    "</td><td>" + fmtTime(a.created_at) + '</td><td class="iv-act">' + ivAction(a) + "</td></tr>"
+  ).join("") : empty(ivStatus === "pending" ? "No new applications. You're all caught up." : "Nothing here yet.");
+  const n = s => INVITES.filter(a => a.status === s && (ivFilter === "all" || a.event_id === ivFilter)).length;
+  $("ivCount").textContent = n("pending") + " new · " + n("approved") + " approved · " + n("declined") + " declined" + (ivFilter !== "all" ? " · " + evName(ivFilter) : "");
+}
+async function ivDecide(id, status, resend, btn){
+  if (btn){ btn.disabled = true; btn.textContent = status === "approved" ? "Sending…" : "Saving…"; }
+  const { data:{ session } } = await db.auth.getSession();
+  let j = {}, ok = false;
+  try {
+    const r = await fetch("/api/invites", {method:"POST", headers:{"Content-Type":"application/json", Authorization:"Bearer " + (session ? session.access_token : "")}, body: JSON.stringify({action:"decide", id, status, resend: !!resend})});
+    j = await r.json().catch(() => ({})); ok = r.ok;
+  } catch {}
+  if (!ok){ toast(j.error || "Couldn't save. Check your connection."); renderInvites(); return; }
+  const a = INVITES.find(x => x.id === id); if (a) Object.assign(a, j.row || {status});
+  renderInvites();
+  const first = a ? a.name.split(" ")[0] : "her";
+  if (status === "approved") toast(j.mail && j.mail.ok ? (resend ? "Invite emailed to " + first + " again" : first + " is in. Invite emailed.") : "Approved, but the email didn't send. Tap Send to try again.");
+  else toast(status === "declined" ? "Declined" : "Moved back to new");
+}
+$("ivList").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.ivok) ivDecide(b.dataset.ivok, "approved", false, b);
+  else if (b.dataset.ivno) ivDecide(b.dataset.ivno, "declined", false, b);
+  else if (b.dataset.ivresend) ivDecide(b.dataset.ivresend, "approved", true, b);
+  else if (b.dataset.ivundo) ivDecide(b.dataset.ivundo, "pending", false, b);
+});
+$("ivStatus").onclick = e => { const b = e.target.closest("button"); if (!b) return; ivStatus = b.dataset.st; [...$("ivStatus").children].forEach(x => x.classList.toggle("on", x === b)); renderInvites(); };
+$("ivEvent").onchange = () => { ivFilter = $("ivEvent").value; renderInvites(); };
+$("ivSearch").oninput = renderInvites;
+$("ivExport").onclick = () => {
+  const st = {pending:"New", approved:"Approved", declined:"Declined"};
+  const rows = [["Event","Name","Phone","Email","Instagram","Why she wants to join","Applied","Status","Emailed"]].concat(ivFiltered().map(a => [evName(a.event_id), a.name, a.phone, a.email, a.instagram || "", a.why, new Date(a.created_at).toLocaleString("en-IN"), st[a.status] + (a.auto ? " (auto)" : ""), a.emailed_at ? "Yes" : ""]));
+  const csv = "﻿" + rows.map(r => r.map(csvCell).join(",")).join("\n");
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
+  link.download = "galcode-invites" + (ivFilter !== "all" ? "-" + (EVENTS.find(e => e.id === ivFilter)?.slug || "") : "") + ".csv";
+  link.click();
+};
+/* word rules */
+function renderIvRules(){
+  const r = IVRULES; if (!r) return;
+  $("ivAuto").classList.toggle("on", r.auto_approve !== false);
+  const chips = (list, kind) => (list || []).length ? list.map((w, i) => "<span>" + esc(w) + '<button data-ivrm="' + kind + '" data-i="' + i + '" aria-label="Remove ' + esc(w) + '">×</button></span>').join("") : '<span class="kw-none">No words yet</span>';
+  $("ivOkWords").innerHTML = chips(r.approve_words, "approve_words");
+  $("ivHoldWords").innerHTML = chips(r.hold_words, "hold_words");
+}
+async function ivSaveRules(patch){
+  const next = Object.assign({}, IVRULES, patch);
+  const { error } = await db.from("invite_rules").upsert({id:1, auto_approve: next.auto_approve !== false, approve_words: next.approve_words || [], hold_words: next.hold_words || [], updated_at: new Date().toISOString()});
+  if (error){ toast("Couldn't save: " + error.message); return false; }
+  IVRULES = next; renderIvRules(); return true;
+}
+$("ivAuto").onclick = async () => { if (await ivSaveRules({auto_approve: !(IVRULES.auto_approve !== false)})) toast(IVRULES.auto_approve ? "Auto-approve is on" : "Auto-approve is off. Everyone waits for you."); };
+function ivAddWords(inp, key){
+  const add = inp.value.split(",").map(w => w.trim().toLowerCase().replace(/\s+/g, " ")).filter(w => w.length >= 2);
+  if (!add.length) return;
+  const list = [...(IVRULES[key] || [])];
+  add.forEach(w => { if (!list.includes(w)) list.push(w); });
+  ivSaveRules({[key]: list}).then(ok => { if (ok){ inp.value = ""; toast("Saved"); } });
+}
+[["ivOkIn", "approve_words"], ["ivHoldIn", "hold_words"]].forEach(([id, key]) => $(id).addEventListener("keydown", e => { if (e.key === "Enter" || e.key === ","){ e.preventDefault(); ivAddWords($(id), key); } }));
+[["ivOkIn", "approve_words"], ["ivHoldIn", "hold_words"]].forEach(([id, key]) => $(id).addEventListener("blur", () => ivAddWords($(id), key)));
+$("ivRulesWrap").addEventListener("click", e => {
+  const b = e.target.closest("[data-ivrm]"); if (!b) return;
+  const key = b.dataset.ivrm, list = [...(IVRULES[key] || [])]; list.splice(+b.dataset.i, 1);
+  ivSaveRules({[key]: list}).then(ok => ok && toast("Removed"));
+});
+document.querySelector('.tabs [data-go="invites"]').addEventListener("click", loadInvites);
+
 /* Waitlist */
 let WAITLIST = [];
 function renderWaitlist(){
@@ -815,7 +981,7 @@ function renderEvents(){
   const label = {live:"Live", soon:"Soon", draft:"Draft", past:"Past"};
   $("evList").innerHTML = EVENTS.length ? EVENTS.map(e => {
     const n = BOOKINGS.filter(b => b.event_id === e.id && done(b)).length;
-    return '<button class="row tap" data-ev="' + e.id + '"><span class="thumb" style="width:52px;height:52px;border-radius:10px;' + (e.photo_url ? "background-image:url('" + cssUrl(e.photo_url) + "')" : "") + '">' + (e.photo_url ? "" : "✦") + '</span><span class="t"><b>' + esc(plainTitle(e)) + "</b><small>" + [fmtDate(e.event_date), n + " booked"].filter(Boolean).join(" · ") + '</small></span><span class="badge b-' + e.status + '">' + label[e.status] + '</span><span class="chev">›</span></button>';
+    return '<button class="row tap" data-ev="' + e.id + '"><span class="thumb" style="width:52px;height:52px;border-radius:10px;' + (e.photo_url ? "background-image:url('" + cssUrl(e.photo_url) + "')" : "") + '">' + (e.photo_url ? "" : "✦") + '</span><span class="t"><b>' + esc(plainTitle(e)) + "</b><small>" + [fmtDate(e.event_date), n + " booked", e.invite_only ? "Invite only" : ""].filter(Boolean).join(" · ") + '</small></span><span class="badge b-' + e.status + '">' + label[e.status] + '</span><span class="chev">›</span></button>';
   }).join("") : '<div class="empty">No events yet.</div>';
 }
 $("evList").onclick = e => { const r = e.target.closest("[data-ev]"); if (r) openEvent(r.dataset.ev); };
@@ -926,6 +1092,8 @@ function renderEventForm(){
   const st = ["live","soon","draft","past"], stL = {live:"Live", soon:"Soon", draft:"Draft", past:"Past"};
   $("evForm").innerHTML =
     '<p class="gl">Status</p><div class="seg" id="evStatus">' + st.map(s => '<button data-s="' + s + '" class="' + (d.status === s ? "on" : "") + '">' + stL[s] + "</button>").join("") + "</div>" +
+    '<div style="height:12px"></div><div class="grp"><div class="row"><span class="t"><b>Invite only</b><small>Girls apply first, you approve in Invites</small></span><button class="switch' + (d.invite_only ? " on" : "") + '" id="evInvite" aria-label="Invite only"></button></div></div>' +
+    (d.invite_only ? '<p class="gf">"Confirm my spot" becomes an "Apply to join" form. Venue and price stay hidden until you approve her, then she gets an email with her link to book and pay.</p>' : "") +
 
     '<p class="gl">Photo</p><div class="grp"><div class="photo-pick"><span class="thumb wide" id="evThumb" style="' + (d.photo_url ? "background-image:url('" + cssUrl(d.photo_url) + "')" : "") + '">' + (d.photo_url ? "" : "No photo") + '</span><div><button class="link" id="evPhotoBtn">' + (d.photo_url ? "Change photo" : "Add photo") + "</button>" + (d.photo_url ? '<br><button class="danger" id="evPhotoDel" style="margin-top:8px;font-size:14px">Remove</button>' : "") + "</div></div></div>" +
 
@@ -984,6 +1152,7 @@ $("evForm").addEventListener("click", async e => {
   const t = e.target.closest("button"); if (!t) return;
   if (t.closest("#evStatus")){ draft.status = t.dataset.s; renderEventForm(); return; }
   if (t.closest("#evPay")){ draft.payment_mode = t.dataset.p; renderEventForm(); return; }
+  if (t.id === "evInvite"){ draft.invite_only = !draft.invite_only; renderEventForm(); return; }
   if (t.dataset.tg){ draft[t.dataset.tg] = draft[t.dataset.tg] === false; renderEventForm(); return; }
   if (t.dataset.add){
     const k = t.dataset.add;
@@ -1044,17 +1213,21 @@ $("evSave").onclick = async () => {
   d.activities = (d.activities || []).filter(x => x.title.trim()).map(x => ({title:x.title.trim(), price:(x.price || "").trim(), note:(x.note || "").trim()}));
   d.agenda = d.agenda.filter(a => a.title.trim());
   d.faqs = d.faqs.filter(q => q.q.trim() && q.a.trim());
-  const row = {slug:d.slug, title:d.title.trim(), title_em:d.title_em.trim(), status:d.status, event_date:d.event_date || null, date_label:d.date_label, time_label:d.time_label, venue:d.venue, maps_url:d.maps_url, audience:(d.audience ?? "").trim(), payment_mode:d.payment_mode || "external", price:d.price, booking_url:d.booking_url, about:d.about, photo_url:d.photo_url, included:d.included, not_included:d.not_included, activities:d.activities, show_not_included:d.show_not_included !== false, show_activities:d.show_activities !== false, spots_total:toCount(d.spots_total), spots_booked:toCount(d.spots_booked), agenda:d.agenda, diary:d.diary, faqs:d.faqs, sort:d.sort};
+  const row = {slug:d.slug, title:d.title.trim(), title_em:d.title_em.trim(), status:d.status, event_date:d.event_date || null, date_label:d.date_label, time_label:d.time_label, venue:d.venue, maps_url:d.maps_url, audience:(d.audience ?? "").trim(), payment_mode:d.payment_mode || "external", price:d.price, booking_url:d.booking_url, about:d.about, photo_url:d.photo_url, included:d.included, not_included:d.not_included, activities:d.activities, show_not_included:d.show_not_included !== false, show_activities:d.show_activities !== false, spots_total:toCount(d.spots_total), spots_booked:toCount(d.spots_booked), invite_only:!!d.invite_only, agenda:d.agenda, diary:d.diary, faqs:d.faqs, sort:d.sort};
   $("evSave").disabled = true;
   const put = r => d.id ? db.from("events").update(r).eq("id", d.id) : db.from("events").insert(r);
-  let res = await put(row), noSpots = false;
+  let res = await put(row), noSpots = false, noInvite = false;
+  if (res.error && /invite_only/.test(res.error.message || "")){
+    delete row.invite_only; noInvite = true;
+    res = await put(row);
+  }
   if (res.error && /spots_(total|booked)/.test(res.error.message || "")){
     delete row.spots_total; delete row.spots_booked; noSpots = true;
     res = await put(row);
   }
   $("evSave").disabled = false;
   if (res.error) return toast("Couldn't save: " + res.error.message);
-  $("evSheet").classList.remove("show"); toast(noSpots ? "Saved. Spots need a quick database update first." : "Saved. It's on the website now."); loadAll();
+  $("evSheet").classList.remove("show"); toast(noInvite ? "Saved. Invite only needs a quick database update first." : noSpots ? "Saved. Spots need a quick database update first." : "Saved. It's on the website now."); loadAll();
 };
 
 /* ================= Insights ================= */

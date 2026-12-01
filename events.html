@@ -316,9 +316,10 @@ function ticketHTML(e, i){
   const stub = d
     ? '<span class="tk-d">' + d.getDate() + '</span><span class="tk-m">' + d.toLocaleDateString("en-IN", {month:"short"}) + '</span><span class="tk-wd">' + d.toLocaleDateString("en-IN", {weekday:"short"}) + "</span>"
     : '<span class="tk-soon">Soon</span>';
-  const meta = (live ? [e.time_label, e.venue] : ["Booking opens soon"]).filter(Boolean).map(m => '<span class="tk-meta">' + esc(m) + "</span>").join("");
-  const inner = '<div class="tk"><div class="tk-main">' + (live ? spotsHTML(e) : '<span class="tk-lb">Coming soon</span>') + "<h3>" + titleHTML(e.title, e.title_em) + "</h3>" + meta +
-    '<span class="tk-btn">' + (live ? "View event details" : "Join the waitlist") + ' <span aria-hidden="true">→</span></span></div><div class="tk-stub">' + stub + "</div></div>";
+  const inv = live && e.invite_only;
+  const meta = (live ? [e.time_label, inv ? "" : e.venue] : ["Booking opens soon"]).filter(Boolean).map(m => '<span class="tk-meta">' + esc(m) + "</span>").join("");
+  const inner = '<div class="tk"><div class="tk-main">' + (inv ? '<span class="tk-lb">Invite only</span>' : live ? spotsHTML(e) : '<span class="tk-lb">Coming soon</span>') + "<h3>" + titleHTML(e.title, e.title_em) + "</h3>" + meta +
+    '<span class="tk-btn">' + (inv ? "Apply to join" : live ? "View event details" : "Join the waitlist") + ' <span aria-hidden="true">→</span></span></div><div class="tk-stub">' + stub + "</div></div>";
   const delay = ' style="animation-delay:' + (i * 0.08).toFixed(2) + 's"';
   return live
     ? '<a class="tk-w ' + tone + '" href="/events/' + encodeURIComponent(e.slug) + '" data-id="' + esc(e.id) + '"' + delay + ">" + inner + "</a>"

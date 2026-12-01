@@ -298,6 +298,29 @@
   .agenda time{display:block;font-size:12.5px;color:var(--muted);font-weight:500;margin-top:3px;letter-spacing:.02em}
   .agenda small{display:block;font-size:13.5px;color:var(--ink-2);margin-top:3px;line-height:1.45}
   .poster-cta{margin-top:34px}
+  /* Invite-only events: application form */
+  .ap{padding:8px 18px 18px}
+  .ap-lead{font-size:14.5px;line-height:1.55;color:var(--ink-2);padding:12px 0 4px}
+  .ap-f{padding:14px 0 0}
+  .ap-f label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .ap-f label i{font-style:normal;letter-spacing:0;text-transform:none;font-weight:400}
+  .ap-f input,.ap-f textarea{width:100%;border:0;border-bottom:1.5px solid var(--line);background:transparent;outline:0;font:inherit;font-size:16px;color:var(--ink);padding:8px 0;border-radius:0;resize:none}
+  .ap-f input:focus,.ap-f textarea:focus{border-bottom-color:var(--pink)}
+  .ap-ph{display:flex;align-items:center;gap:8px}
+  .ap-ph span{color:var(--ink-2);font-size:16px;padding-bottom:1px}
+  .ap-ban{background:#3A0A1C;color:#FFE4EE;border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.45;margin-bottom:12px}
+  .ap-err{font-size:14px;color:#A3123F;background:#FBE3EA;border-radius:10px;padding:9px 12px;margin-top:12px}
+  .ap-err:empty{display:none}
+  .ap-btn{margin-top:16px}
+  .ap-done{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:22px 20px;text-align:center}
+  .ap-done > b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margin-bottom:8px}
+  .ap-done > b em{color:var(--pink)}
+  .ap-done p b{font-weight:600;color:var(--ink)}
+  .ap-done p{font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+  .ap-done a{color:var(--pink)}
+  .inv-ok{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:14px;color:var(--pink);font-size:14.5px;font-weight:500}
+  .inv-ok[hidden]{display:none}
+  .inv-ok svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 
   .diary-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:0 20px;scroll-padding:0 20px}
   .diary-track::-webkit-scrollbar{display:none}
@@ -830,7 +853,26 @@ else { document.body.classList.add("introing"); try{ sessionStorage.setItem("gc_
     <div class="diary-track" id="diary"></div>
     <div class="diary-dots" id="diaryDots"></div>
   </section>
+  <section class="ev-sec" id="secApply" hidden>
+    <p class="ev-label">Apply to join</p>
+    <div class="ap-ban" id="apBan" hidden>No application on this number yet. Apply below.</div>
+    <div id="apWrap">
+      <form class="ev-box ap" id="apForm" novalidate>
+        <p class="ap-lead">This one's invite only. Tell us a little about you and we'll email you as soon as you're in.</p>
+        <div class="ap-f"><label for="apName">Name</label><input id="apName" autocomplete="name" maxlength="80"></div>
+        <div class="ap-f"><label for="apPhone">WhatsApp number</label><div class="ap-ph"><span>+91</span><input id="apPhone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10"></div></div>
+        <div class="ap-f"><label for="apEmail">Email</label><input id="apEmail" type="email" autocomplete="email" autocapitalize="none" maxlength="120"></div>
+        <div class="ap-f"><label for="apIg">Instagram <i>(optional)</i></label><input id="apIg" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@yourhandle" maxlength="60"></div>
+        <div class="ap-f"><label for="apWhy">Why do you want to join?</label><textarea id="apWhy" rows="3" maxlength="1000"></textarea></div>
+        <button type="submit" hidden></button>
+      </form>
+      <p class="ap-err" id="apErr" role="alert"></p>
+      <button class="btn-w ap-btn" id="apBtn" type="button">Send application</button>
+    </div>
+    <div class="ap-done" id="apDone" hidden><b>Application <em>sent</em></b><p id="apDoneTxt"></p></div>
+  </section>
   <div class="poster-cta">
+    <p class="inv-ok" id="invOk" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>You're on the guest list</p>
     <button class="btn-w" id="confirmBtn">Confirm my spot</button>
     <button class="doubt-w" id="doubtBtn">I have a doubt</button>
   </div>
@@ -1243,7 +1285,7 @@ function renderHome(){
     const chip = live ? (e.event_date ? new Date(e.event_date + "T00:00:00").toLocaleDateString("en-IN", {weekday:"short"}) + " · " + new Date(e.event_date + "T00:00:00").toLocaleDateString("en-IN", {day:"numeric", month:"short"}) : (e.date_label || "Upcoming")) : "Coming soon";
     const inner = (e.photo_url ? '<img src="' + esc(e.photo_url) + '" alt="" loading="lazy">' : "") +
       '<span class="evc-chip' + (live ? "" : " soon") + '">' + esc(chip) + "</span>" +
-      '<div class="evc-cap"><h3>' + titleHTML(e.title, e.title_em) + "</h3>" + (live ? '<span class="evc-go">View details →</span>' : '<button class="evc-wl" data-wl="' + esc(e.id) + '">Join waitlist</button>') + "</div>";
+      '<div class="evc-cap"><h3>' + titleHTML(e.title, e.title_em) + "</h3>" + (live ? '<span class="evc-go">' + (e.invite_only ? "Invite only · Apply →" : "View details →") + '</span>' : '<button class="evc-wl" data-wl="' + esc(e.id) + '">Join waitlist</button>') + "</div>";
     return live ? '<a class="evc ' + TONES[i % 5] + '" href="#' + esc(e.slug) + '">' + inner + "</a>"
                 : '<div class="evc soon ' + TONES[i % 5] + '">' + inner + "</div>";
   }).join("");
@@ -1283,12 +1325,14 @@ function renderEvent(ev){
   const dt = ev.event_date ? new Date(ev.event_date + "T00:00:00") : null;
   $("pStubDate").hidden = !dt;
   if (dt){ $("pDay").textContent = dt.getDate(); $("pMon").textContent = dt.toLocaleDateString("en-IN", {month:"short"}) + " · " + dt.toLocaleDateString("en-IN", {weekday:"short"}); }
-  $("pMeta").textContent = [dt ? "" : ev.date_label, ev.time_label, ev.venue].filter(Boolean).join(" · ");
+  const locked = invLocked(ev);
+  $("pMeta").textContent = [dt ? "" : ev.date_label, ev.time_label, locked ? "Invite only" : ev.venue].filter(Boolean).join(" · ");
   const rows = [];
   if (ev.date_label || ev.event_date) rows.push([ICON.cal, "Date", ev.date_label || shortDate(ev), ""]);
   if (ev.time_label) rows.push([ICON.clk, "Time", ev.time_label, ""]);
-  if (ev.venue) rows.push([ICON.pin, "Venue", ev.venue, safeUrl(ev.maps_url) ? '<a href="' + esc(safeUrl(ev.maps_url)) + '" target="_blank" rel="noopener">Open in Maps</a>' : ""]);
-  rows.push([ICON.tag, "Price", ev.price || "To be announced", ""]);
+  if (locked) rows.push([ICON.pin, "Venue", "Shared once you're in", ""]);
+  else if (ev.venue) rows.push([ICON.pin, "Venue", ev.venue, safeUrl(ev.maps_url) ? '<a href="' + esc(safeUrl(ev.maps_url)) + '" target="_blank" rel="noopener">Open in Maps</a>' : ""]);
+  if (!locked) rows.push([ICON.tag, "Price", ev.price || "To be announced", ""]);
   if ((ev.audience ?? "Girls only").trim()) rows.push([ICON.heart, "Who it's for", ev.audience ?? "Girls only", ""]);
   $("pDetails").innerHTML = rows.map(r => '<div class="d-row">' + r[0] + "<div><small>" + r[1] + "</small><b>" + esc(r[2]) + "</b>" + r[3] + "</div></div>").join("");
 
@@ -1326,7 +1370,88 @@ function renderEvent(ev){
   $("rTime").textContent = ev.time_label || "—";
   $("rVenue").textContent = ev.venue || "—";
   document.title = plainTitle(ev) + " · galcode";
+  inviteUI(ev);
 }
+
+/* ---------- Invite-only events ---------- */
+/* galcode.in/events/<slug>?invite=<token> (from the "You're in" email or galcode.in/invites) unlocks the event;
+   ?apply=1 means she was sent here from /invites with no application yet. */
+const INV_TOKENS = (() => { try { return JSON.parse(localStorage.getItem("gc_invites") || "{}") || {}; } catch { return {}; } })();
+const INV = {};
+let APPLY_FOR = "";
+(function(){
+  const sp = new URLSearchParams(location.search), slug = decodeURIComponent(location.hash.slice(1));
+  if (!sp.has("invite") && !sp.has("apply")) return;
+  if (slug && /^[0-9a-f-]{36}$/i.test(sp.get("invite") || "")){ INV_TOKENS[slug] = sp.get("invite"); try { localStorage.setItem("gc_invites", JSON.stringify(INV_TOKENS)); } catch {} }
+  if (slug && sp.get("apply") === "1") APPLY_FOR = slug;
+  sp.delete("invite"); sp.delete("apply");
+  history.replaceState(null, "", location.pathname + (sp.toString() ? "?" + sp : "") + location.hash);
+})();
+const invLocked = ev => !!(ev && ev.invite_only) && !(INV[ev.slug] && INV[ev.slug].ok);
+function inviteUI(ev){
+  const st = INV[ev.slug] || {}, inv = !!ev.invite_only;
+  const checking = inv && !st.done && !!INV_TOKENS[ev.slug];
+  const locked = invLocked(ev);
+  $("secApply").hidden = !locked || checking;
+  $("confirmBtn").hidden = locked;
+  $("invOk").hidden = !(inv && st.ok);
+  $("barBtn").textContent = locked ? "Apply to join" : "Confirm my spot";
+  if (locked && $("apForm").dataset.slug !== ev.slug){
+    $("apForm").dataset.slug = ev.slug;
+    $("apWrap").hidden = false; $("apDone").hidden = true; $("apErr").textContent = "";
+    let pre = null; try { pre = JSON.parse(sessionStorage.getItem("gc_apply") || "null") || JSON.parse(localStorage.getItem("gc_invite_me") || "null"); } catch {}
+    if (pre){ if (!$("apName").value) $("apName").value = pre.name || ""; if (!$("apPhone").value) $("apPhone").value = pre.phone || ""; }
+    let me = null; try { me = ME; } catch {}
+    if (me){ const nm = (me.user_metadata && (me.user_metadata.full_name || me.user_metadata.name)) || ""; if (!$("apName").value && nm) $("apName").value = nm; if (!$("apEmail").value && me.email) $("apEmail").value = me.email; }
+  }
+  $("apBan").hidden = APPLY_FOR !== ev.slug;
+  if (locked && APPLY_FOR === ev.slug && !st.scrolled){ st.scrolled = true; INV[ev.slug] = st; setTimeout(() => $("secApply").scrollIntoView({behavior:"smooth", block:"start"}), 500); }
+  if (inv && st.ok && st.who){
+    if (!$("fName").value) $("fName").value = st.who.name || "";
+    if (!$("fPhone").value) $("fPhone").value = st.who.phone || "";
+    if (!$("fEmail").value) $("fEmail").value = st.who.email || "";
+  }
+  if (checking && !st.busy){
+    st.busy = true; INV[ev.slug] = st;
+    fetch("/api/invites", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({action:"unlock", slug: ev.slug, token: INV_TOKENS[ev.slug]})})
+      .then(r => r.json()).catch(() => ({}))
+      .then(j => {
+        INV[ev.slug] = {done:true, ok:!!j.ok, who: j.ok ? j : null};
+        if (!j.ok){ delete INV_TOKENS[ev.slug]; try { localStorage.setItem("gc_invites", JSON.stringify(INV_TOKENS)); } catch {} }
+        if (curEvent && curEvent.slug === ev.slug){ renderEvent(curEvent); }
+      });
+  }
+}
+$("apPhone").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, "").replace(/^91(?=\d{10})/, "").slice(0, 10); });
+$("apForm").addEventListener("input", () => $("apErr").textContent = "");
+$("apForm").addEventListener("submit", e => { e.preventDefault(); $("apBtn").click(); });
+$("apBtn").onclick = async () => {
+  const ev = curEvent; if (!ev) return;
+  const v = {name:$("apName").value.trim(), phone:$("apPhone").value, email:$("apEmail").value.trim(), instagram:$("apIg").value.trim(), why:$("apWhy").value.trim()};
+  const bad = v.name.length < 2 ? ["apName", "Enter your name."]
+    : !/^[6-9]\d{9}$/.test(v.phone) ? ["apPhone", "Enter your 10-digit WhatsApp number."]
+    : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email) ? ["apEmail", "Enter a valid email. That's where your invite goes."]
+    : v.why.length < 3 ? ["apWhy", "Tell us a little about why you want to join."] : null;
+  if (bad){ $("apErr").textContent = bad[1]; $(bad[0]).focus(); return; }
+  const btn = $("apBtn"); btn.disabled = true; btn.textContent = "Sending…";
+  let j = {};
+  try {
+    const r = await fetch("/api/invites", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(Object.assign({action:"apply", slug: ev.slug}, v))});
+    j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || "");
+  } catch (err){
+    btn.disabled = false; btn.textContent = "Send application";
+    $("apErr").textContent = err.message || "Couldn't send your application. Check your connection and try again.";
+    return;
+  }
+  btn.disabled = false; btn.textContent = "Send application";
+  try { localStorage.setItem("gc_invite_me", JSON.stringify({name: v.name, phone: v.phone})); sessionStorage.removeItem("gc_apply"); } catch {}
+  $("apDoneTxt").innerHTML = j.again
+    ? (j.status === "approved" ? "You're already in. Check your email, or find your invite at " : "You've already applied for this one. We'll email you as soon as you're in. Check anytime at ") + '<a href="/invites">galcode.in/invites</a>.'
+    : "We'll email you at <b>" + esc(v.email) + '</b> as soon as you\'re in. You can also check anytime at <a href="/invites">galcode.in/invites</a>.';
+  $("apWrap").hidden = true; $("apBan").hidden = true; $("apDone").hidden = false;
+  $("apWhy").value = ""; $("apIg").value = "";
+};
 
 /* ---------- Routing ---------- */
 let DATA_READY = false, WAIT_OVER = false, lastView = "";
@@ -1394,6 +1519,7 @@ function show(n){
 }
 function openForm(){
   if (!curEvent) return;
+  if (invLocked(curEvent)){ $("secApply").scrollIntoView({behavior:"smooth", block:"start"}); return; }
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)));
   if (!booking.id || booking.done){ booking.id = uid(); booking.token = uid(); booking.done = false; }
   document.querySelectorAll("#formOv .qf-err").forEach(e => e.textContent = "");
@@ -1490,8 +1616,10 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") document.que
 if ("IntersectionObserver" in window){
   let ctaVisible = false;
   const pastAgenda = () => { const ag = $("pAgenda"); return ag && ag.offsetParent ? ag.getBoundingClientRect().bottom < 80 : window.scrollY > 380; };
-  const upd = () => $("bar").classList.toggle("show", !ctaVisible && !!window.__evScrolled && pastAgenda());
+  let apVisible = false;
+  const upd = () => $("bar").classList.toggle("show", !ctaVisible && !apVisible && !!window.__evScrolled && pastAgenda());
   new IntersectionObserver(([e]) => { ctaVisible = e.isIntersecting; upd(); }).observe($("confirmBtn"));
+  new IntersectionObserver(([e]) => { apVisible = e.isIntersecting; upd(); }, {rootMargin:"0px 0px 120px 0px"}).observe($("secApply"));
   window.addEventListener("scroll", () => { if (Date.now() - (window.__routeAt || 0) > 600) window.__evScrolled = true; upd(); }, {passive:true});
 }
 
@@ -1823,7 +1951,11 @@ function qToggle(d){
 const asked = new Set();
 function eventFaqs(){
   const list = (curEvent && curEvent.faqs || []).filter(f => f.q && f.a).map(f => ({q: f.q, a: esc(f.a)}));
-  if (curEvent && curEvent.venue && !list.some(f => /where/i.test(f.q)))
+  if (curEvent && invLocked(curEvent)){
+    if (!list.some(f => /where/i.test(f.q))) list.push({q:"Where exactly is it?", a:"The venue is shared with girls who are approved. Apply on this page and we'll email you the details once you're in."});
+    if (!list.some(f => /book|apply/i.test(f.q))) list.push({q:"How do I join?", a:'This one is invite only. Fill the "Apply to join" form on this page and we\'ll email you as soon as you\'re in.'});
+  }
+  if (curEvent && curEvent.venue && !invLocked(curEvent) && !list.some(f => /where/i.test(f.q)))
     list.push({q:"Where exactly is it?", a: esc(curEvent.venue) + (safeUrl(curEvent.maps_url) ? ' <a href="' + esc(safeUrl(curEvent.maps_url)) + '" target="_blank" rel="noopener">Open in Maps</a>' : "")});
   if (!list.some(f => /book/i.test(f.q)))
     list.push({q:"How do I book?", a:'Tap "Confirm my spot" on this page and follow the three quick steps.'});

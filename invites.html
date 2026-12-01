@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4ECE1">
+<title>Your invite · galcode</title>
+<meta name="description" content="Check your invite for galcode's invite-only events.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="galcode">
+<meta property="og:title" content="Let's find your invite · galcode">
+<meta property="og:description" content="Invite-only events by galcode, a girls-only community in Chennai.">
+<meta property="og:url" content="https://www.galcode.in/invites">
+<meta property="og:image" content="https://www.galcode.in/og.png?v=2">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="/favicon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#F4ECE1;--card:#FFFCF7;--ink:#3A0A1C;--ink-2:#6A5348;--muted:#9C8574;--line:#E9DCCB;--pink:#E8175D;--pink-d:#C40F4C;--blush:#FCE8EF;
+    --serif:'Instrument Serif',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased}
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer;border:0;background:none}
+  a{color:inherit}
+  .wrap{max-width:440px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+  .top{display:flex;justify-content:space-between;align-items:center}
+  .logo{font-family:var(--serif);font-style:italic;font-size:28px;color:var(--pink);text-decoration:none;line-height:1}
+  .pill{font-size:12.5px;border:1px solid var(--pink);color:var(--pink-d);border-radius:99px;padding:3px 11px}
+  .view{display:flex;flex-direction:column;flex:1}
+  .view[hidden]{display:none}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,12.5vw,54px);line-height:1;letter-spacing:-.01em;margin:48px 0 10px}
+  h1 em{color:var(--pink)}
+  .lead{color:var(--ink-2);font-size:15.5px;line-height:1.5;margin-bottom:26px}
+  .fld{margin-bottom:14px}
+  label{display:block;font-size:13px;color:var(--muted)}
+  .in{display:flex;align-items:center;margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:border-color .15s}
+  .in:focus-within{border-color:var(--pink)}
+  .in span{padding-left:16px;color:var(--ink-2);font-size:16px}
+  .in input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:15px 16px;font-size:16px;color:var(--ink)}
+  .in span + input{padding-left:8px}
+  .in input::placeholder{color:#C4B3A3}
+  .err{color:var(--pink-d);font-size:14px;line-height:1.45;min-height:0;margin:-4px 0 10px}
+  .err:empty{display:none}
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:99px;background:var(--pink);color:#fff;font-weight:600;font-size:16px;text-decoration:none;transition:transform .12s,background .2s}
+  .btn:hover{background:var(--pink-d)}
+  .btn:active{transform:scale(.98)}
+  .btn[disabled]{opacity:.7;pointer-events:none}
+  .note{display:flex;gap:12px;align-items:flex-start;border-radius:16px;padding:14px 16px;margin-top:16px;font-size:14.5px;line-height:1.45;animation:pop .25s ease}
+  .note[hidden]{display:none}
+  .note svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+  .note b{display:block;font-weight:600;margin-bottom:2px}
+  .note.review{background:#F6E7C8;color:#6E4F0C}
+  .note.soft{background:var(--card);border:1px solid var(--line);color:var(--ink-2)}
+  .note.soft b{color:var(--ink)}
+  .note a{color:var(--pink-d)}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .foot{margin-top:auto;padding-top:36px;text-align:center;font-size:14.5px;color:var(--ink-2)}
+  .foot a{color:var(--pink-d);text-underline-offset:3px}
+  .tk{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:14px;animation:pop .3s ease both}
+  .tk-main{padding:18px 18px 16px}
+  .chip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;background:var(--blush);color:var(--pink-d);border-radius:99px;padding:4px 10px}
+  .chip svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .tk h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.05;margin:12px 0 6px}
+  .tk h2 em{color:var(--pink)}
+  .tk-when{font-size:14.5px;color:var(--ink-2)}
+  .tk-row{display:flex;justify-content:space-between;gap:12px;border-top:2px dashed var(--line);padding:13px 18px;font-size:14px}
+  .tk-row span:first-child{color:var(--muted)}
+  .tk-row span:last-child{text-align:right}
+  .tk-go{padding:0 18px 18px}
+  .small{font-size:13.5px;color:var(--muted);text-align:center;line-height:1.5;margin-top:6px}
+  .link{display:block;margin:22px auto 0;color:var(--ink-2);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><a class="logo" href="/">galcode</a><span class="pill">invite only</span></header>
+
+  <section class="view" id="vFind">
+    <h1>Let's find <em>your invite.</em></h1>
+    <p class="lead">Enter the name and number you applied with.</p>
+    <form id="fFind" novalidate>
+      <div class="fld"><label for="iName">Name</label><div class="in"><input id="iName" autocomplete="name" placeholder="Your name" maxlength="80"></div></div>
+      <div class="fld"><label for="iPhone">WhatsApp number</label><div class="in"><span>+91</span><input id="iPhone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit number" maxlength="12"></div></div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" id="go" type="submit">Check my invite</button>
+    </form>
+    <div class="note review" id="nReview" role="status" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <div><b>Under review</b>We'll email you as soon as you're in.</div>
+    </div>
+    <div class="note soft" id="nDeclined" role="status" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-4.4-8.5-8A5 5 0 0 1 12 6.5 5 5 0 0 1 20.5 13C18 16.6 12 21 12 21z"/></svg>
+      <div><b>Not this time</b>We couldn't fit you in for this one, but we'd love to see you at our next event. <a href="/events">See events</a></div>
+    </div>
+    <div class="note soft" id="nNone" role="status" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <div><b>No application on this number yet</b><span id="nNoneTxt">Taking you to apply…</span></div>
+    </div>
+    <p class="foot">Haven't applied? <a href="/events" id="seeEvents">See invite-only events</a></p>
+  </section>
+
+  <section class="view" id="vIn" hidden>
+    <h1>You're in, <em id="inName">you.</em></h1>
+    <div id="tickets"></div>
+    <p class="small">You'll confirm your spot and pay on the event page.</p>
+    <button class="link" id="again" type="button">Not you? Check another number</button>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const first = n => String(n || "").trim().split(/\s+/)[0] || "you";
+const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+function setErr(t){ $("err").textContent = t || ""; }
+function notes(which){ ["nReview","nDeclined","nNone"].forEach(id => $(id).hidden = id !== which); }
+function view(v){ $("vFind").hidden = v !== "find"; $("vIn").hidden = v !== "in"; window.scrollTo(0, 0); }
+
+/* remember her name + number on this phone */
+try { const me = JSON.parse(localStorage.getItem("gc_invite_me") || "null"); if (me){ $("iName").value = me.name || ""; $("iPhone").value = me.phone || ""; } } catch {}
+
+$("iPhone").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, "").replace(/^91(?=\d{10})/, "").slice(0, 10); setErr(""); });
+$("iName").addEventListener("input", () => setErr(""));
+
+async function api(body){
+  const r = await fetch("/api/invites", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || "Couldn't check right now. Try again in a moment.");
+  return j;
+}
+
+function ticket(e, i){
+  const when = [e.date_label, e.time_label].filter(Boolean).join(" · ");
+  return '<div class="tk" style="animation-delay:' + (i * .08) + 's"><div class="tk-main"><span class="chip">' + TICK + 'On the guest list</span>' +
+    '<h2>' + esc(e.title) + (e.title_em ? " <em>" + esc(e.title_em) + "</em>" : "") + '</h2>' +
+    (when ? '<div class="tk-when">' + esc(when) + '</div>' : "") + '</div>' +
+    (e.venue ? '<div class="tk-row"><span>Venue</span><span>' + esc(e.venue) + '</span></div>' : "") +
+    '<div class="tk-go"><a class="btn" href="' + esc(e.link) + '">View event details</a></div></div>';
+}
+
+let redirectTimer = null;
+$("fFind").addEventListener("submit", async e => {
+  e.preventDefault();
+  clearTimeout(redirectTimer); notes(null); setErr("");
+  const name = $("iName").value.trim(), phone = $("iPhone").value;
+  if (name.length < 2){ setErr("Enter your name."); $("iName").focus(); return; }
+  if (!/^[6-9]\d{9}$/.test(phone)){ setErr("Enter your 10-digit WhatsApp number."); $("iPhone").focus(); return; }
+  const btn = $("go"); btn.disabled = true; btn.textContent = "Checking…";
+  try {
+    const j = await api({ action:"check", name, phone });
+    try { localStorage.setItem("gc_invite_me", JSON.stringify({ name, phone })); } catch {}
+    if (j.state === "in"){
+      $("inName").textContent = first(j.name || name) + ".";
+      $("tickets").innerHTML = j.invites.map(ticket).join("");
+      document.title = "You're in · galcode";
+      view("in");
+    } else if (j.state === "review") notes("nReview");
+    else if (j.state === "declined") notes("nDeclined");
+    else {
+      const open = j.open || [];
+      try { sessionStorage.setItem("gc_apply", JSON.stringify({ name, phone })); localStorage.removeItem("gc_invites"); } catch {}
+      const to = open.length === 1 ? "/events/" + encodeURIComponent(open[0]) + "?apply=1" : "/events";
+      $("nNoneTxt").textContent = open.length ? "Taking you to apply…" : "Applications aren't open right now. Taking you to our events…";
+      notes("nNone");
+      redirectTimer = setTimeout(() => { location.href = to; }, 1600);
+    }
+  } catch (err){ setErr(err.message); }
+  btn.disabled = false; btn.textContent = "Check my invite";
+});
+
+$("again").onclick = () => {
+  try { localStorage.removeItem("gc_invite_me"); localStorage.removeItem("gc_invites"); } catch {}
+  $("iName").value = ""; $("iPhone").value = ""; notes(null); document.title = "Your invite · galcode"; view("find"); $("iName").focus();
+};
+</script>
+</body>
+</html>
